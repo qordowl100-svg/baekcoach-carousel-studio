@@ -8,7 +8,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='10' width='40' height='48' rx='8' fill='%23FFD43B'/%3E%3Crect x='18' y='6' width='40' height='48' rx='8' fill='%23111'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@700;900&family=Black+Han+Sans&family=Do+Hyeon&family=Jua&family=Nanum+Myeongjo:wght@700;800&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@700;900&family=Gaegu:wght@700&family=Black+Han+Sans&family=Do+Hyeon&family=Jua&family=Nanum+Myeongjo:wght@700;800&family=Gowun+Dodum&display=swap" rel="stylesheet">
 <style>
 @font-face{font-family:'GmarketSans';font-weight:700;font-display:swap;src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansBold.woff') format('woff');}
 :root{--bg:#f5f4fa;--card:#fff;--ink:#262238;--sub:#5d5873;--muted:#9690ad;--line:#ebe8f3;--pri:#6d5cff;--pri2:#efecff;--pink:#ff5f8f;--pink2:#fff0f5;--blue:#2a9fd6;--blue2:#eaf7fd;--ok:#22b07d;--acc:#FFD43B;--grad:linear-gradient(135deg,#7b6cff 0%,#b36bff 50%,#ff6fa3 100%);--sh:0 1px 2px rgba(38,34,56,.04),0 4px 16px rgba(38,34,56,.06);--r:16px}
@@ -253,6 +253,24 @@ header{background:rgba(255,255,255,.9)}
 .kbd{background:var(--pri)}
 .mk{background:linear-gradient(transparent 55%,#ffd9e6 55%)}
 .tip b{color:var(--ink)}
+
+.sty span small{display:block;font-weight:600;font-size:10.5px;color:var(--muted);margin-top:1px}
+.hlgrp{display:inline-flex;align-items:center;gap:2px}
+.cpick{position:relative;display:inline-flex;align-items:center;justify-content:center;width:30px;height:33px;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;font-size:14px}
+.cpick.big{width:30px;height:30px;border-radius:50%}
+.cpick input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.req{font-size:11.5px;font-weight:800;color:#d63a6c;background:var(--pink2);padding:2px 7px;border-radius:99px}
+.refrow{display:flex;gap:12px;align-items:flex-start}
+.refbox{width:96px;aspect-ratio:4/5;border:2px dashed #d6d0f5;border-radius:12px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#faf9fe;color:var(--muted);font-size:12px;font-weight:700;cursor:pointer;flex:0 0 auto}
+.refbox.on{border:2px solid var(--pri)}.refbox.over{border-color:var(--pri);background:var(--pri2)}
+.refbox img{width:100%;height:100%;object-fit:cover}
+.mini{display:flex;gap:6px;overflow-x:auto;margin-top:8px;padding-bottom:4px}
+.mph{flex:0 0 auto;width:46px;height:46px;border-radius:8px;overflow:hidden;border:2px solid transparent;padding:0;background:#eee}
+.mph.on{border-color:var(--pri)}.mph img{width:100%;height:100%;object-fit:cover}
+.seg.wide{display:flex}.seg.wide button{flex:1;padding:9px 6px}
+.result{display:flex;gap:12px;align-items:flex-start;margin-top:12px}.result img{width:150px;border-radius:10px;box-shadow:var(--sh)}.result div{display:flex;flex-direction:column;gap:6px}
+.err{margin-top:10px;background:#fff1f1;color:#b4231a;border-radius:10px;padding:10px 12px;font-size:13px;font-weight:700;line-height:1.5}
+#wayKey select.in{padding:10px}
 </style>
 </head>
 <body>
@@ -304,7 +322,7 @@ header{background:rgba(255,255,255,.9)}
    <div class="pane" id="pane-p">
     <div class="bigpick">
      <button class="pick" id="pickBtn">🖼️ 내 사진 고르기<small>여러 장 한 번에</small></button>
-     <button class="pick ai" id="aiOpen">✨ AI로 사진 만들기<small>ChatGPT · 키 필요 없음</small></button>
+     <button class="pick ai" id="aiOpen">✨ AI로 사진 만들기<small>레퍼런스로 새 사진</small></button>
     </div>
     <input type="file" id="file" accept="image/*" multiple hidden>
     <div class="tip">고른 순서대로 1장, 2장… 에 들어가요. 끌어다 놓기, 붙여넣기(Ctrl/⌘+V)도 돼요.</div>
@@ -315,16 +333,16 @@ header{background:rgba(255,255,255,.9)}
    <div class="pane" id="pane-d">
     <label class="l">디자인</label>
     <div class="styles" id="styles"></div>
-    <label class="l">강조색</label>
+    <label class="l">강조색 1 <span style="color:var(--sub);font-weight:600">([ ] 글자)</span></label>
     <div class="row" id="hls"></div>
+    <label class="l">강조색 2 <span style="color:var(--sub);font-weight:600">({ } 글자)</span></label>
+    <div class="row" id="hls2b"></div>
     <details class="more">
      <summary>더 꾸미기 (선택)</summary>
      <label class="l" for="font">글씨체</label>
      <select class="in" id="font"></select>
      <label class="l">사진 어둡게 <span id="dimV" style="color:var(--sub)"></span></label>
      <input type="range" id="dim" min="0" max="60" step="5" style="width:100%">
-     <label class="l">강조색 2 <span style="color:var(--sub);font-weight:600">(빨강 강조 버튼 색)</span></label>
-     <div class="row" id="hls2"></div>
      <label class="l">사진 없는 장 배경색</label>
      <div class="row" id="bgs"></div>
      <div style="margin-top:10px">
@@ -367,8 +385,8 @@ header{background:rgba(255,255,255,.9)}
    </div>
    <textarea class="in" id="txt" placeholder="이 장에 들어갈 글"></textarea>
    <div class="tools">
-    <button class="hlbtn" id="mkHl"><i id="hlI"></i>노랑 강조</button>
-    <button class="hlbtn" id="mkHl2"><i id="hl2I"></i>빨강 강조</button>
+    <span class="hlgrp"><button class="hlbtn" id="mkHl"><i id="hlI"></i><span id="hlN">노랑</span> 강조</button><label class="cpick" title="강조색 바꾸기"><input type="color" id="hlPick">🎨</label></span>
+    <span class="hlgrp"><button class="hlbtn" id="mkHl2"><i id="hl2I"></i><span id="hl2N">빨강</span> 강조</button><label class="cpick" title="강조색 바꾸기"><input type="color" id="hl2Pick">🎨</label></span>
     <button class="btn sm" id="nextTxt">↻ 다른 문구</button>
     <span class="gap"></span>
     <span class="lbl">크기</span>
@@ -382,7 +400,7 @@ header{background:rgba(255,255,255,.9)}
     <span id="zoomBox" class="row" style="gap:6px"><span class="lbl" id="cellLbl">확대</span><input type="range" id="zoom" min="100" max="300" step="5" style="width:110px"><button class="btn sm" id="rmPhoto">사진 빼기</button></span>
     <span class="tip" id="noPhoto" style="margin:0">2 사진 탭에서 사진을 눌러 넣어요</span>
    </div>
-   <div class="tip">글자를 드래그해 고른 뒤 <b>노랑/빨강 강조</b>를 누르세요. 한 줄을 비우면 <b>첫 장은 위가 작은 윗줄</b>, 다른 장은 아래가 작은 글씨가 돼요.</div>
+   <div class="tip">글자를 드래그해 고른 뒤 <b>강조</b> 버튼을 누르세요. 🎨로 색을 바꿔요. 한 줄을 비우면 <b>첫 장은 위가 작은 윗줄</b>, 다른 장은 아래가 작은 글씨가 돼요.</div>
   </div>
  </div>
 </section>
@@ -410,7 +428,7 @@ header{background:rgba(255,255,255,.9)}
     <div class="step"><h3>③ 디자인 고르기</h3>
       <p><span class="kbd">3 디자인</span>에서 그림을 누르면 모든 장에 적용돼요. 요즘 유행은 <b>인스타 정보형</b>이에요.</p></div>
     <div class="step"><h3>④ 한 장씩 고치기</h3>
-      <p>미리보기 아래 <b>글 칸</b>에서 바로 고쳐요. 글자를 드래그한 뒤 <span class="kbd">노랑 강조</span>·<span class="kbd">빨강 강조</span>, 크기 −/+, 위치 위/가운데/아래.</p></div>
+      <p>미리보기 아래 <b>글 칸</b>에서 바로 고쳐요. 글자를 드래그한 뒤 <span class="kbd">강조</span> 버튼(🎨로 색 바꾸기), 크기 −/+, 위치 위/가운데/아래.</p></div>
     <div class="step"><h3>⑤ 저장하고 올리기</h3>
       <p>오른쪽 위 <span class="kbd">저장하기</span> → 컴퓨터는 ZIP, 폰은 <b>사진첩에 저장</b>. 같은 창에서 <span class="kbd">캡션 복사</span>해서 인스타에 붙여 넣으면 끝이에요.</p>
       <ul><li>작업은 이 기기에 자동 저장돼요. 창을 닫았다 열어도 그대로예요.</li></ul></div>
@@ -440,31 +458,57 @@ header{background:rgba(255,255,255,.9)}
 <!-- AI 사진 창 -->
 <div class="modal" id="mAi"><div class="sheet">
  <button class="x" data-close>✕</button>
- <h2>AI로 사진 만들기</h2>
- <p class="d">ChatGPT(무료 계정도 돼요)로 사진을 만들어서 가져와요. API 키는 필요 없어요.</p>
+ <h2>✨ AI로 사진 만들기</h2>
+ <p class="d">레퍼런스 사진을 넣으면, 그 사진을 참고해서 <b>새 사진</b>으로 만들어 줘요.</p>
  <div class="slidepick">
   <button class="arr" id="aiPrev" aria-label="이전 장">‹</button>
   <canvas id="aiThumb" width="216" height="270"></canvas>
   <div><b id="aiSlideT">1번째 장 사진</b><span id="aiSlideS"></span></div>
   <button class="arr" id="aiNext" aria-label="다음 장">›</button>
  </div>
+
  <div class="box2">
-  <h4><b>1</b>어떤 사진이요?</h4>
-  <div class="chips" id="aiScenes"></div>
-  <div class="chips" id="aiMoods" style="margin-top:8px"></div>
-  <div class="tog" style="margin-top:6px">내 상품 사진을 ChatGPT에 같이 올릴게요<label class="switch"><input type="checkbox" id="aiAttach"><span></span></label></div>
-  <input class="in" id="aiExtra" placeholder="더 원하는 것 (선택) 예: 하얀 주방, 아침 햇살" maxlength="60">
-  <details class="more" style="margin-top:10px"><summary>ChatGPT에 보낼 글 보기·고치기</summary><textarea class="in" id="aiPrompt" style="margin-top:8px"></textarea></details>
+  <h4><b>1</b>레퍼런스 사진 <span class="req">꼭 넣어 주세요</span></h4>
+  <div class="refrow">
+   <div class="refbox" id="aiRefBox"><span>사진 없음</span></div>
+   <div style="flex:1;min-width:0">
+    <button class="btn sm dark" id="aiRefUp">📎 레퍼런스 올리기</button>
+    <div class="tip" style="margin-top:6px">붙여넣기(⌘V / Ctrl+V)도 돼요. 아래 내 사진에서 골라도 돼요.</div>
+    <div class="mini" id="aiRefTray"></div>
+   </div>
+  </div>
+  <input type="file" id="aiRefFile" accept="image/*" hidden>
  </div>
+
  <div class="box2">
-  <h4><b>2</b>ChatGPT에서 만들기</h4>
-  <button class="btn big dark" id="aiGo">ChatGPT 열기 (글 자동 입력)</button>
-  <div class="tip" id="aiGoTip">새 창에서 <b>보내기</b>만 누르세요. 글이 비어 있으면 붙여넣기 하면 돼요(이미 복사돼 있어요).</div>
+  <h4><b>2</b>어떻게 만들까요?</h4>
+  <div class="chips" id="aiModes"></div>
+  <input class="in" id="aiExtra" placeholder="더 원하는 것 (선택) 예: 하얀 주방, 아침 햇살" maxlength="80" style="margin-top:10px">
+  <details class="more" style="margin-top:10px"><summary>AI에게 보낼 글 보기·고치기</summary><textarea class="in" id="aiPrompt" style="margin-top:8px"></textarea></details>
  </div>
+
  <div class="box2">
-  <h4><b>3</b>만든 사진 넣기</h4>
-  <div class="drop2" id="aiDrop">여기를 눌러 사진 고르기<small>또는 ChatGPT에서 '이미지 복사' 후 이 창에서 붙여넣기(Ctrl/⌘+V)<br>폰은 '사진 저장' 후 여기를 눌러 골라요</small></div>
-  <input type="file" id="aiFile" accept="image/*" hidden>
+  <h4><b>3</b>만들기</h4>
+  <div class="seg wide" id="aiWay"><button data-w="gpt">ChatGPT로 (키 없음)</button><button data-w="key">내 API 키로 바로</button></div>
+
+  <div id="wayGpt" style="margin-top:12px">
+   <button class="btn big dark" id="aiGo">레퍼런스 복사 + ChatGPT 열기</button>
+   <div class="tip">ChatGPT 입력칸을 누르고 <b>붙여넣기(⌘V / Ctrl+V)</b> → 레퍼런스 사진이 붙어요 → <b>보내기</b>.<br>폰은 ChatGPT의 <b>＋</b> 버튼으로 레퍼런스 사진을 올려 주세요. <a href="#" id="aiRefSave">레퍼런스 사진 저장</a></div>
+   <div class="drop2" id="aiDrop" style="margin-top:10px">만든 사진 넣기<small>ChatGPT에서 '이미지 복사' 후 이 창에서 붙여넣기 · 또는 저장한 사진을 눌러 고르기</small></div>
+   <input type="file" id="aiFile" accept="image/*" hidden>
+  </div>
+
+  <div id="wayKey" style="margin-top:12px;display:none">
+   <div class="row">
+    <select class="in" id="kProv" style="flex:0 0 150px"><option value="gemini">Google Gemini</option><option value="openai">OpenAI (GPT)</option></select>
+    <input class="in" id="kKey" type="password" placeholder="내 API 키 붙여넣기" autocomplete="off">
+   </div>
+   <div class="row" style="margin-top:8px"><button class="btn sm" id="kSave">키 저장 + 연결 확인</button><button class="btn sm ghost" id="kDel">키 지우기</button><a class="tip" id="kHelp" target="_blank" rel="noopener" style="margin:0 0 0 auto">키 발급 받는 곳 ↗</a></div>
+   <div class="tip" id="kState">키는 이 기기(이 브라우저)에만 저장되고 어디에도 보내지 않아요. 사용 요금은 본인 계정으로 나가요.</div>
+   <button class="btn big dark" id="aiGen" style="margin-top:10px">바로 만들기</button>
+   <div id="aiResult"></div>
+  </div>
+
   <div class="done" id="aiDone"><span id="aiDoneT">✓ 넣었어요</span><button class="btn sm dark" id="aiNextSlide">다음 장도 만들기 →</button></div>
  </div>
 </div></div>
@@ -517,17 +561,21 @@ CATS.food.ctas=['[\'{키워드}\' 남겨주시면]\n정확한 레시피 바로 �
 
 /* ---------------- 디자인 ---------------- */
 const STYLES={
- bc:{name:'백코치 기본',font:'Pretendard',weight:700,color:'#fff',hlMode:'color',tshadow:{c:'rgba(0,0,0,.6)',b:12,y:2},box:'rgba(24,24,24,.74)',boxFull:true,boxRadius:4,boxPadY:50,boxInner:60,boxShadow:false,padX:87,bottom:164,pos:'bot',align:'center',size:41,lh:1.22,lh2:1.22,subScale:1,
+ bc:{name:'백코치 기본',sub:'내 캔바 기본값',hlDef:['#FFFB9A','#FF3B30'],font:'Pretendard',weight:700,color:'#fff',hlMode:'color',tshadow:{c:'rgba(0,0,0,.6)',b:12,y:2},box:'rgba(24,24,24,.74)',boxFull:true,boxRadius:4,boxPadY:50,boxInner:60,boxShadow:false,padX:87,bottom:164,pos:'bot',align:'center',size:41,lh:1.22,lh2:1.22,subScale:1,
   cover:{font:'Noto Sans KR',weight:700,size:92,lh:1.39,lh2:1.39,ls:-0.05,leadScale:0.49,align:'left',pos:'bot',box:null,boxFull:false,overlay:'grad',bottom:175,tshadow:{c:'rgba(0,0,0,.35)',b:8,y:2},padX:87}},
- insta:{name:'인스타 정보형',font:'Pretendard',weight:900,color:'#fff',hlMode:'color',stroke:12,strokeColor:'#000',overlay:'gradLight',pos:'bot',align:'center',size:90,lh:1.2},
- news:{name:'뉴스 헤드라인',font:'Pretendard',weight:900,color:'#fff',hlMode:'color',shadow:true,overlay:'grad',pos:'top',align:'left',size:94},
- subtitle:{name:'자막형',font:'Pretendard',weight:900,color:'#fff',hlMode:'color',stroke:15,strokeColor:'#000',pos:'bot',align:'center',size:84},
- impact:{name:'임팩트',font:'Black Han Sans',weight:400,color:'#fff',hlMode:'color',stroke:13,strokeColor:'#111',overlay:'gradLight',pos:'top',align:'center',size:108,lh:1.18},
- box:{name:'흰 박스',font:'Pretendard',weight:800,color:'#111',hlMode:'marker',box:'#fff',pos:'top',align:'center',size:74},
- soft:{name:'감성',font:'Nanum Myeongjo',weight:800,color:'#fff',hlMode:'color',shadow:true,overlay:'dim',pos:'mid',align:'center',size:72,lh:1.4},
+ jamak:{name:'손글씨 자막',sub:'건강·연예 정보 계정',hlDef:['#7CFF4D','#FF5A36'],font:'Gaegu',weight:700,size:46,lh:1.6,lh2:1.5,subScale:.85,color:'#fff',stroke:5,strokeColor:'#000',hlMode:'bg',box:'rgba(0,0,0,.4)',boxBorder:'rgba(255,255,255,.9)',boxBorderW:3,boxRadius:0,boxPadX:44,boxPadY:30,boxShadow:false,padX:150,pos:'bot',bottom:210,align:'center',
+  cover:{font:'Pretendard',weight:800,size:66,lh:1.32,lh2:1.32,leadScale:.62,stroke:12,strokeColor:'#000',hlMode:'color',box:null,padX:60,pos:'bot',bottom:110,align:'center',overlay:null}},
+ ring:{name:'굵은 테두리',sub:'연예인 정보 계정',hlDef:['#FFE14D','#4DA3FF'],font:'Pretendard',weight:600,size:31,lh:1.5,lh2:1.5,subScale:1,color:'#111',hlMode:'bold',box:'rgba(255,255,255,.9)',boxRadius:2,boxPadX:30,boxPadY:20,boxShadow:false,padX:150,pos:'bot',bottom:300,align:'center',
+  cover:{font:'GmarketSans',weight:700,size:70,lh:1.3,lh2:1.3,leadScale:.55,color:'#fff',stroke:16,strokeColor:'#000',hlMode:'color',box:null,padX:40,pos:'bot',bottom:110,align:'center'}},
+ tv:{name:'방송 자막',sub:'꿀템·간식 계정',hlDef:['#3DF5F0','#FFE14D'],font:'Pretendard',weight:600,size:40,lh:1.4,lh2:1.4,subScale:1,color:'#fff',hlMode:'color',box:'rgba(0,0,0,.82)',boxRadius:0,boxPadX:28,boxPadY:14,boxShadow:false,padX:120,pos:'bot',bottom:420,align:'center',
+  cover:{font:'Pretendard',weight:800,size:68,lh:1.3,lh2:1.3,leadScale:.5,leadBox:'rgba(0,0,0,.8)',color:'#fff',stroke:9,strokeColor:'#000',tshadow:{c:'rgba(0,0,0,.5)',b:14,y:3},hlMode:'color',box:null,padX:60,pos:'bot',bottom:90,align:'center'}},
+ quote:{name:'왼쪽 큰 제목',sub:'뷰티·꿀팁 계정',hlDef:['#FFE14D','#FF7EB6'],font:'Pretendard',weight:500,size:30,lh:1.55,lh2:1.55,subScale:1,color:'#222',hlMode:'bold',box:'rgba(255,255,255,.88)',boxRadius:0,boxPadX:34,boxPadY:22,boxShadow:false,padX:150,pos:'top',top:120,align:'center',
+  cover:{font:'Pretendard',weight:900,size:64,lh:1.3,lh2:1.3,leadScale:.55,color:'#fff',stroke:11,strokeColor:'#000',hlMode:'color',box:null,padX:40,pos:'bot',bottom:90,align:'left'}},
+ tiktok:{name:'틱톡 정리형',sub:'사진 여러 장 + 제목',hlDef:['#FF5F8F','#6D5CFF'],bgDef:'#FFE9F1',font:'Pretendard',weight:800,size:50,lh:1.3,lh2:1.35,subScale:.62,color:'#222',hlMode:'color',box:'#fff',boxRadius:26,boxPadX:40,boxPadY:26,boxShadow:true,padX:120,pos:'top',top:110,align:'center',
+  cover:{size:64}},
 };
-const FONTS=[['','디자인 기본',0],['Pretendard','프리텐다드 (깔끔)',900],['GmarketSans','지마켓 산스 (굵게)',700],['Black Han Sans','검은고딕 (임팩트)',400],['Do Hyeon','도현 (자막)',400],['Jua','주아 (귀여운)',400],['Nanum Myeongjo','나눔명조 (감성)',800],['Gowun Dodum','고운돋움 (부드러운)',400]];
-const HLS=['#FFFB9A','#FFE14D','#FF3B30','#7CFF4D','#3DF5C8','#FF7EB6','#5EC8FF','#FF9A3D'];
+const FONTS=[['','디자인 기본',0],['Pretendard','프리텐다드 (깔끔)',900],['GmarketSans','지마켓 산스 (굵게)',700],['Black Han Sans','검은고딕 (임팩트)',400],['Do Hyeon','도현 (자막)',400],['Jua','주아 (귀여운)',400],['Nanum Myeongjo','나눔명조 (감성)',800],['Gowun Dodum','고운돋움 (부드러운)',400],['Gaegu','개구 (손글씨)',700]];
+const HLS=['#FFFB9A','#FFE14D','#FF9A3D','#FF3B30','#FF5A36','#FF7EB6','#7CFF4D','#3DF5F0','#4DA3FF','#ffffff'];
 const BGS=['#6d5cff','#ff5f8f','#2a9fd6','#22b07d','#f59e0b','#262238'];
 
 /* ---------------- 상태 ---------------- */
@@ -585,14 +633,18 @@ function ensureCells(s){const n=cellCount(s);while(s.cells.length<n)s.cells.push
 function rects(layout){const g=10;if(layout==='2v')return[{x:0,y:0,w:W,h:(H-g)/2},{x:0,y:(H+g)/2,w:W,h:(H-g)/2}];if(layout==='2h')return[{x:0,y:0,w:(W-g)/2,h:H},{x:(W+g)/2,y:0,w:(W-g)/2,h:H}];if(layout==='4'){const w=(W-g)/2,h=(H-g)/2;return[{x:0,y:0,w,h},{x:w+g,y:0,w,h},{x:0,y:h+g,w,h},{x:w+g,y:h+g,w,h}];}return[{x:0,y:0,w:W,h:H}];}
 function geom(c,r){const im=c&&IM.get(c.img);if(!im)return null;const sc=Math.max(r.w/im.w,r.h/im.h)*(c.zoom||1);const dw=im.w*sc,dh=im.h*sc,mx=(dw-r.w)/2,my=(dh-r.h)/2;c.ox=clamp(c.ox||0,-mx,mx);c.oy=clamp(c.oy||0,-my,my);return{im,x:r.x+(r.w-dw)/2+c.ox,y:r.y+(r.h-dh)/2+c.oy,w:dw,h:dh};}
 function styleOf(id,i){const base=STYLES[id||S.style];const st={...base};st._hasCover=!!base.cover;if(i===0&&base.cover)Object.assign(st,base.cover);if(S.font){const f=FONTS.find(x=>x[0]===S.font);st.font=f[0];st.weight=f[2];if(f[0]==='Nanum Myeongjo')st.lh=1.4;}return st;}
+function isLight(h){const c=(h||'#000').replace('#','');const v=c.length===3?c.split('').map(x=>x+x).join(''):c;const r=parseInt(v.slice(0,2),16),g=parseInt(v.slice(2,4),16),b=parseInt(v.slice(4,6),16);return(r*299+g*587+b*114)/1000>165;}
+function colorName(h){const c=(h||'#000').replace('#','');const r=parseInt(c.slice(0,2),16)/255,g=parseInt(c.slice(2,4),16)/255,b=parseInt(c.slice(4,6),16)/255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,d=mx-mn;const sat=d===0?0:d/(1-Math.abs(2*l-1));
+ if(sat<.18||d<.08)return l>.85?'흰색':l<.2?'검정':'회색';let hh=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;hh=(hh*60+360)%360;
+ if(hh<12||hh>=345)return'빨강';if(hh<38)return'주황';if(hh<68)return'노랑';if(hh<95)return'연두';if(hh<150)return'초록';if(hh<185)return'에메랄드';if(hh<205)return'하늘';if(hh<250)return'파랑';if(hh<290)return'보라';return'분홍';}
 function rr(ctx,x,y,w,h,r){r=Math.min(r,h/2,w/2);ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
 function runsOf(line){const out=[];let hl=false,sk=false,b='';const push=()=>{if(b)out.push({t:b,hl,sk});b='';};
  for(let i=0;i<line.length;i++){const ch=line[i];if(ch==='['&&!hl){push();hl=1;continue;}if(ch===']'&&hl===1){push();hl=false;continue;}if(ch==='{'&&!hl){push();hl=2;continue;}if(ch==='}'&&hl===2){push();hl=false;continue;}if(ch==='~'&&line[i+1]==='~'){push();sk=!sk;i++;continue;}b+=ch;}push();return out;}
-function wrap(ctx,runs,maxW){const cs=[];runs.forEach(r=>{for(const ch of r.t)cs.push({ch,hl:r.hl,sk:r.sk,w:ctx.measureText(ch).width});});
+function wrap(ctx,runs,maxW,bf){const nf=ctx.font;const mw=(t,h)=>{if(bf&&h){ctx.font=bf;const w=ctx.measureText(t).width;ctx.font=nf;return w;}return ctx.measureText(t).width;};const cs=[];runs.forEach(r=>{for(const ch of r.t)cs.push({ch,hl:r.hl,sk:r.sk,w:mw(ch,r.hl)});});
  const lines=[];let st=0,w=0,sp=-1;
  for(let i=0;i<cs.length;i++){if(cs[i].ch===' ')sp=i;w+=cs[i].w;if(w>maxW&&i>st){const br=sp>st?sp:i;lines.push(cs.slice(st,br));st=br===sp?br+1:br;i=st-1;w=0;sp=-1;}}
  lines.push(cs.slice(st));
- return lines.map(a=>{while(a.length&&a[0].ch===' ')a.shift();while(a.length&&a[a.length-1].ch===' ')a.pop();const rs=[];a.forEach(c=>{const l=rs[rs.length-1];if(l&&l.hl===c.hl&&l.sk===c.sk)l.t+=c.ch;else rs.push({t:c.ch,hl:c.hl,sk:c.sk});});rs.forEach(r=>r.w=ctx.measureText(r.t).width);return{runs:rs,w:rs.reduce((x,r)=>x+r.w,0)};});}
+ return lines.map(a=>{while(a.length&&a[0].ch===' ')a.shift();while(a.length&&a[a.length-1].ch===' ')a.pop();const rs=[];a.forEach(c=>{const l=rs[rs.length-1];if(l&&l.hl===c.hl&&l.sk===c.sk)l.t+=c.ch;else rs.push({t:c.ch,hl:c.hl,sk:c.sk});});rs.forEach(r=>r.w=mw(r.t,r.hl));return{runs:rs,w:rs.reduce((x,r)=>x+r.w,0)};});}
 const fontStr=(w,px,fam)=>`${w} ${px}px "${fam}", Pretendard, "Apple SD Gothic Neo", sans-serif`;
 function fnt(ctx,wt,fs,st){ctx.font=fontStr(wt,fs,st.font);if('letterSpacing' in ctx)ctx.letterSpacing=(st.ls?(st.ls*fs).toFixed(1):'0')+'px';}
 function layout(ctx,text,st,base,maxW,cover){
@@ -601,7 +653,8 @@ function layout(ctx,text,st,base,maxW,cover){
  const out=[];let y=0,bw=0;
  paras.forEach((p,pi)=>{const big=lead?pi>0:pi===0;const fs=big?base:Math.round(base*(lead?(st.leadScale??.5):(st.subScale??.56)));const wt=big?st.weight:Math.min(st.weight,st.weight>=700?700:st.weight);fnt(ctx,wt,fs,st);const lh=fs*(big?(st.lh||1.24):(st.lh2||1.38));
   if(pi>0)y+=(lead&&pi===1)?base*.1:base*.34;
-  p.split('\n').forEach(line=>{wrap(ctx,runsOf(line),maxW).forEach(L=>{out.push({...L,fs,wt,lh,y});y+=lh;bw=Math.max(bw,L.w);});});});
+  const bf=st.hlMode==='bold'?fontStr(800,fs,st.font):null;const isLead=lead&&pi===0;
+  p.split('\n').forEach(line=>{fnt(ctx,wt,fs,st);wrap(ctx,runsOf(line),maxW,bf).forEach(L=>{out.push({...L,fs,wt,lh,y,lead:isLead});y+=lh+(isLead&&st.leadBox?fs*.5:0);bw=Math.max(bw,L.w);});});});
  return{lines:out,bw,bh:y};
 }
 function shadowOn(ctx,strong){ctx.shadowColor=strong?'rgba(0,0,0,.65)':'rgba(0,0,0,.45)';ctx.shadowBlur=strong?26:18;ctx.shadowOffsetY=strong?4:2;}
@@ -628,7 +681,7 @@ function draw(ctx,s,i,n,o={}){
  const bpad=st.box?(st.boxPadY??40):0;
  const tagOn=st.tag&&cover;const tagH=tagOn?92:0;
  const pos=s.free?'free':(s.pos||st.pos);
- let top0=128+tagH+bpad;
+ let top0=(st.top??128)+tagH+bpad;
  let by;
  if(pos==='top')by=top0;else if(pos==='bot')by=H-(st.bottom??(S.handle?150:118))-Lt.bh-bpad;else if(pos==='mid')by=(H-Lt.bh)/2+tagH/2;else by=s.free.cy*H-Lt.bh/2;
  let cx=pos==='free'?s.free.cx*W:W/2;
@@ -640,17 +693,19 @@ function draw(ctx,s,i,n,o={}){
   else{ctx.fillStyle=`rgba(0,0,0,${a*.45})`;ctx.fillRect(0,0,W,H);}}
  if(st.overlay==='dim'&&Lt.lines.length){ctx.fillStyle='rgba(0,0,0,.3)';ctx.fillRect(0,0,W,H);}
  // 흰 박스
- if(st.box&&Lt.lines.length){ctx.save();if(st.boxShadow!==false){ctx.shadowColor='rgba(0,0,0,.25)';ctx.shadowBlur=30;ctx.shadowOffsetY=8;}ctx.fillStyle=st.box;if(st.boxFull)rr(ctx,padX,by-bpad,W-2*padX,Lt.bh+2*bpad,st.boxRadius??30);else rr(ctx,bx-56,by-44,Lt.bw+112,Lt.bh+88,30);ctx.fill();ctx.restore();}
+ if(st.box&&Lt.lines.length){ctx.save();if(st.boxShadow!==false){ctx.shadowColor='rgba(0,0,0,.25)';ctx.shadowBlur=30;ctx.shadowOffsetY=8;}ctx.fillStyle=st.box;const bpx=st.boxPadX??56;const bxx=st.boxFull?padX:(align==='left'?bx:cx-Lt.bw/2)-bpx,bww=st.boxFull?W-2*padX:Lt.bw+2*bpx;rr(ctx,bxx,by-bpad,bww,Lt.bh+2*bpad,st.boxRadius??30);ctx.fill();if(st.boxBorder){ctx.shadowColor='transparent';ctx.lineWidth=st.boxBorderW||2;ctx.strokeStyle=st.boxBorder;ctx.stroke();}ctx.restore();}
  // 라벨
  if(tagOn&&Lt.lines.length){const t=(S.tagText||'꿀템 정보').trim();ctx.font=fontStr(800,44,'Pretendard');const tw=ctx.measureText(t).width;const px=align==='left'?bx:cx-(tw+48)/2;ctx.fillStyle='#E8322B';rr(ctx,px,by-tagH,tw+48,70,14);ctx.fill();ctx.fillStyle='#fff';ctx.fillText(t,px+24,by-tagH+36);}
  // 글
  const hlc=S.hl;
  const lineX=L=>align==='left'?bx:cx-L.w/2;
+ if(st.leadBox){Lt.lines.forEach(L=>{if(!L.lead||!L.w)return;ctx.fillStyle=st.leadBox;ctx.fillRect(lineX(L)-L.fs*.6,by+L.y-L.fs*.25,L.w+L.fs*1.2,L.lh+L.fs*.5);});}
+ if(st.hlMode==='bg'){Lt.lines.forEach(L=>{let x=lineX(L);L.runs.forEach(r=>{if(r.hl){ctx.fillStyle=r.hl===2?S.hl2:hlc;ctx.fillRect(x-3,by+L.y+L.lh/2-L.fs*.62,r.w+6,L.fs*1.2);}x+=r.w;});});}
  if(st.lineBox){Lt.lines.forEach(L=>{if(!L.w)return;ctx.fillStyle=st.lineBox;rr(ctx,lineX(L)-24,by+L.y+5,L.w+48,L.lh-10,12);ctx.fill();});}
  if(st.hlMode==='marker'){Lt.lines.forEach(L=>{let x=lineX(L);fnt(ctx,L.wt,L.fs,st);L.runs.forEach(r=>{if(r.hl){ctx.fillStyle=r.hl===2?S.hl2:hlc;ctx.fillRect(x-4,by+L.y+L.lh/2-L.fs*.08,r.w+8,L.fs*.5);}x+=r.w;});});}
- if(st.stroke){ctx.lineJoin='round';ctx.miterLimit=2;ctx.strokeStyle=st.strokeColor;Lt.lines.forEach(L=>{let x=lineX(L);fnt(ctx,L.wt,L.fs,st);ctx.lineWidth=st.stroke*(L.fs/st.size)*1.0;L.runs.forEach(r=>{ctx.strokeText(r.t,x,by+L.y+L.lh/2);x+=r.w;});});}
+ if(st.stroke){ctx.lineJoin='round';ctx.miterLimit=2;ctx.strokeStyle=st.strokeColor;Lt.lines.forEach(L=>{if(L.lead&&st.leadBox)return;let x=lineX(L);fnt(ctx,L.wt,L.fs,st);ctx.lineWidth=st.stroke*(L.fs/st.size)*1.0;L.runs.forEach(r=>{ctx.strokeText(r.t,x,by+L.y+L.lh/2);x+=r.w;});});}
  Lt.lines.forEach(L=>{let x=lineX(L);fnt(ctx,L.wt,L.fs,st);
-  L.runs.forEach(r=>{const col=(r.hl&&st.hlMode==='color')?(r.hl===2?S.hl2:hlc):st.color;ctx.fillStyle=col;if(st.tshadow){ctx.shadowColor=st.tshadow.c;ctx.shadowBlur=st.tshadow.b;ctx.shadowOffsetY=st.tshadow.y;}else if(st.shadow&&!st.stroke)shadowOn(ctx,st.shadowStrong);ctx.fillText(r.t,x,by+L.y+L.lh/2);shadowOff(ctx);
+  L.runs.forEach(r=>{const hc=r.hl===2?S.hl2:hlc;const col=(r.hl&&st.hlMode==='color'&&!(L.lead&&st.leadBox))?hc:(r.hl&&st.hlMode==='bg'?(isLight(hc)?'#111':'#fff'):st.color);if(st.hlMode==='bold')fnt(ctx,r.hl?800:L.wt,L.fs,st);ctx.fillStyle=col;if(st.tshadow){ctx.shadowColor=st.tshadow.c;ctx.shadowBlur=st.tshadow.b;ctx.shadowOffsetY=st.tshadow.y;}else if(st.shadow&&!st.stroke)shadowOn(ctx,st.shadowStrong);ctx.fillText(r.t,x,by+L.y+L.lh/2);shadowOff(ctx);
    if(r.sk){ctx.fillStyle=col;ctx.fillRect(x-4,by+L.y+L.lh/2-L.fs*.04,r.w+8,Math.max(4,L.fs*.07));}x+=r.w;});});
  s._box=Lt.lines.length?{x:(align==='left'?bx:cx-Lt.bw/2)-30,y:by-30-tagH,w:Lt.bw+60,h:Lt.bh+60+tagH}:null;
  // 작은 글씨들
@@ -665,9 +720,9 @@ function draw(ctx,s,i,n,o={}){
 }
 
 /* ---------------- 폰트 ---------------- */
-async function fontsFor(styleIds){const txt=S.slides.map(s=>s.text).join('')+'[광고]넘겨보세요›0123456789/@출처꿀템정보'+S.credit+S.handle+S.tagText+'＋사진넣기';
+async function fontsFor(styleIds){const txt=S.slides.map(s=>s.text).join('')+'[광고]›0123456789/@출처꿀템정보'+S.credit+S.handle+S.tagText+'＋사진넣기';
  const set=new Set();(styleIds||[S.style]).forEach(id=>[0,1].forEach(ii=>{const st=styleOf(id,ii);set.add(`${st.weight} 50px "${st.font}"`);set.add(`${Math.min(st.weight,700)} 50px "${st.font}"`);}));
- set.add('800 30px "Pretendard"');set.add('600 30px "Pretendard"');set.add('700 30px "Pretendard"');
+ set.add('800 30px "Pretendard"');set.add('800 50px "Pretendard"');set.add('500 30px "Pretendard"');set.add('600 30px "Pretendard"');set.add('700 30px "Pretendard"');
  try{await Promise.all([...set].map(f=>document.fonts.load(f,txt)));}catch(e){}}
 
 /* ---------------- 화면 갱신 ---------------- */
@@ -691,18 +746,19 @@ function buildTray(){const el=$('#tray');el.innerHTML='';const used={};S.slides.
   b.querySelector('.x').onclick=()=>{S.photos=S.photos.filter(x=>x!==id);S.slides.forEach(s=>s.cells.forEach(c=>{if(c.img===id)c.img=null;}));DB.del('img',id);save();renderAll();};
   el.appendChild(b);});
  const tt=$('#trayTip');tt.style.display=S.photos.length?'block':'none';tt.innerHTML=`사진을 누르면 지금 보는 <b>${S.cur+1}번째 장</b>에 들어가요. 다른 장은 미리보기 아래 작은 카드를 먼저 누르세요.`;}
-function swatches(el,list,key){list.forEach(c=>{const b=document.createElement('button');b.className='sw';b.style.background=c;b.dataset.c=c;b.title=c;b.onclick=()=>{S[key]=c;syncTop();save();renderAll();};el.appendChild(b);});}
+const hex6=h=>/^#[0-9a-f]{6}$/i.test(h)?h:'#ffffff';
+function swatches(el,list,key){if(key!=='bg'){const lb=document.createElement('label');lb.className='cpick big';lb.title='직접 고르기';lb.innerHTML=`<input type="color">🎨`;const ci=lb.querySelector('input');ci.oninput=()=>{S[key]=ci.value;syncTop();save();renderMain();renderThumbs();renderStyles();};setTimeout(()=>el.appendChild(lb));}list.forEach(c=>{const b=document.createElement('button');b.className='sw';b.style.background=c;b.dataset.c=c;b.title=c;b.onclick=()=>{S[key]=c;syncTop();save();renderAll();};el.appendChild(b);});}
 function buildStatic(){
  const cats=$('#cats');Object.entries(CATS).forEach(([k,c])=>{const b=document.createElement('button');b.className='chip';b.dataset.k=k;b.textContent=c.name;b.onclick=()=>{S.cat=k;S.seed=0;autoFill(false);syncTop();save();renderAll();};cats.appendChild(b);});
- const sty=$('#styles');Object.entries(STYLES).forEach(([k,s])=>{const b=document.createElement('button');b.className='sty';b.dataset.k=k;b.innerHTML=`<canvas data-id="${k}" width="216" height="270"></canvas><span>${s.name}</span>`;b.onclick=()=>{S.style=k;S.slides.forEach(x=>{x.pos=null;x.free=null;x.align=null;});syncTop();save();renderAll();};sty.appendChild(b);});
- swatches($('#hls'),HLS,'hl');swatches($('#hls2'),HLS,'hl2');swatches($('#bgs'),BGS,'bg');
+ const sty=$('#styles');Object.entries(STYLES).forEach(([k,s])=>{const b=document.createElement('button');b.className='sty';b.dataset.k=k;b.innerHTML=`<canvas data-id="${k}" width="216" height="270"></canvas><span>${s.name}<small>${s.sub||''}</small></span>`;b.onclick=()=>{const prevBg=STYLES[S.style]?.bgDef;S.style=k;if(s.hlDef){S.hl=s.hlDef[0];S.hl2=s.hlDef[1];}if(s.bgDef)S.bg=s.bgDef;else if(prevBg&&S.bg===prevBg)S.bg='#6d5cff';S.slides.forEach(x=>{x.pos=null;x.free=null;x.align=null;});syncTop();save();renderAll();};sty.appendChild(b);});
+ swatches($('#hls'),HLS,'hl');swatches($('#hls2b'),HLS,'hl2');swatches($('#bgs'),BGS,'bg');
  const fs=$('#font');FONTS.forEach(([v,n])=>{const o=document.createElement('option');o.value=v;o.textContent=n;fs.appendChild(o);});
 }
 function syncTop(){
  $$('#cats .chip').forEach(b=>b.classList.toggle('on',b.dataset.k===S.cat));
  $$('#styles .sty').forEach(b=>b.classList.toggle('on',b.dataset.k===S.style));
- $$('#hls .sw').forEach(b=>b.classList.toggle('on',b.dataset.c===S.hl));$$('#hls2 .sw').forEach(b=>b.classList.toggle('on',b.dataset.c===S.hl2));$$('#bgs .sw').forEach(b=>b.classList.toggle('on',b.dataset.c===S.bg));
- $('#hlI').style.background=S.hl;$('#hl2I').style.background=S.hl2;
+ $$('#hls .sw').forEach(b=>b.classList.toggle('on',b.dataset.c===S.hl));$$('#hls2b .sw').forEach(b=>b.classList.toggle('on',b.dataset.c===S.hl2));$$('#bgs .sw').forEach(b=>b.classList.toggle('on',b.dataset.c===S.bg));
+ $('#hlI').style.background=S.hl;$('#hl2I').style.background=S.hl2;$('#hlN').textContent=colorName(S.hl);$('#hl2N').textContent=colorName(S.hl2);$('#hlPick').value=hex6(S.hl);$('#hl2Pick').value=hex6(S.hl2);
  $('#personBox').style.display=S.cat==='celeb'?'block':'none';$('#priceBox').style.display=S.cat==='deal'?'block':'none';
  const set=(id,v)=>{const e=$(id);if(document.activeElement!==e)e.value=v;};
  set('#topic',S.topic);set('#person',S.person);set('#price1',S.price1);set('#price2',S.price2);set('#keyword',S.keyword);set('#handle',S.handle);set('#credit',S.credit);
@@ -746,13 +802,14 @@ function bind(){
  $('#reroll').onclick=()=>{if(S.slides.some(s=>s.edited)&&!confirm('직접 고친 글도 새 문구로 바뀌어요. 바꿀까요?'))return;S.seed++;autoFill(true);save();renderAll();};
  const fi=$('#file');$('#pickBtn').onclick=()=>fi.click();fi.onchange=()=>{addFiles(fi.files);fi.value='';};
  document.addEventListener('dragover',e=>e.preventDefault());
- document.addEventListener('drop',e=>{e.preventDefault();if(!e.dataTransfer||!e.dataTransfer.files.length)return;if(AI.open)aiReceive(e.dataTransfer.files);else addFiles(e.dataTransfer.files);});
- document.addEventListener('paste',e=>{const fs=[...(e.clipboardData?.items||[])].filter(i=>i.kind==='file').map(i=>i.getAsFile()).filter(Boolean);if(!fs.length)return;e.preventDefault();if(AI.open)aiReceive(fs);else addFiles(fs);});
+ document.addEventListener('drop',e=>{e.preventDefault();if(!e.dataTransfer||!e.dataTransfer.files.length)return;if(AI.open)aiPaste(e.dataTransfer.files);else addFiles(e.dataTransfer.files);});
+ document.addEventListener('paste',e=>{const fs=[...(e.clipboardData?.items||[])].filter(i=>i.kind==='file').map(i=>i.getAsFile()).filter(Boolean);if(!fs.length)return;e.preventDefault();if(AI.open)aiPaste(fs);else addFiles(fs);});
  $('#font').onchange=e=>{S.font=e.target.value;save();renderAll();};
  $('#dim').oninput=e=>{S.dim=+e.target.value;$('#dimV').textContent=S.dim+'%';save();renderMain();renderThumbs();renderStyles();};
  [['#optAd','ad'],['#optAi','aiNote'],['#optNum','num']].forEach(([id,k])=>$(id).onchange=e=>{S[k]=e.target.checked;save();renderAll();});
  $('#txt').addEventListener('input',e=>{const s=S.slides[S.cur];s.text=e.target.value;s.edited=true;save();renderMain();renderThumbs();if(S.cur===0)renderStyles();});
- $('#mkHl').onclick=()=>wrapSel('[',']');$('#mkHl2').onclick=()=>wrapSel('{','}');
+ $('#mkHl').onclick=()=>wrapSel('[',']');
+ [['#hlPick','hl'],['#hl2Pick','hl2']].forEach(([id,k])=>$(id).oninput=e=>{S[k]=e.target.value;syncTop();save();renderMain();renderThumbs();renderStyles();});$('#mkHl2').onclick=()=>wrapSel('{','}');
  $('#nextTxt').onclick=()=>{nextText(S.slides[S.cur],S.cur);$('#txt').value=S.slides[S.cur].text;save();renderAll();};
  const sz=d=>{const s=S.slides[S.cur];s.size=clamp(Math.round(((s.size||1)+d)*100)/100,.6,1.6);save();syncEditor();renderMain();renderThumbs();};
  $('#szM').onclick=()=>sz(-.1);$('#szP').onclick=()=>sz(.1);
@@ -780,44 +837,116 @@ function openSave(){const n=S.slides.length;$('#saveInfo').textContent=`${n}장�
 function move(d){const i=S.cur,j=i+d;if(j<0||j>=S.slides.length)return;[S.slides[i],S.slides[j]]=[S.slides[j],S.slides[i]];S.cur=j;save();renderAll();}
 function show(v){$$('.tab').forEach(t=>t.classList.toggle('on',t.dataset.v===v));$$('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));window.scrollTo(0,0);}
 
-/* ---------------- AI 사진 (ChatGPT) ---------------- */
-const AI={open:false,si:0,scene:'auto',mood:'bright',attach:false};
-const SCENES=[['auto','장 내용에 맞게'],['product','상품 연출컷'],['use','쓰는 장면'],['before','불편한 상황'],['food','음식·재료'],['mood','분위기 배경'],['place','장소·풍경']];
-const SCENE_TXT={product:'제품을 깔끔한 테이블이나 선반 위에 두고 자연광으로 찍은 연출 사진',use:'집에서 실제로 쓰고 있는 장면. 사람은 손이나 뒷모습만 나오게',before:'이 제품이 없어서 불편한 상황(지저분함, 귀찮음, 피곤함 등)이 한눈에 보이는 장면',food:'음식이나 재료를 가까이서 먹음직스럽게 찍은 클로즈업',mood:'글씨를 넣기 좋은 분위기 있는 배경 사진. 피사체는 작고 여백은 넉넉하게',place:'장소의 넓고 밝은 풍경이 보이는 사진'};
-const MOODS=[['bright','밝고 깔끔'],['warm','따뜻한 감성'],['lux','고급스럽게'],['real','생활감 있게']];
-const MOOD_TXT={bright:'밝고 깔끔한 느낌',warm:'따뜻하고 포근한 감성',lux:'차분하고 고급스러운 느낌',real:'꾸밈없는 생활감 있는 느낌'};
+/* ---------------- AI 사진 (레퍼런스 기반) ---------------- */
+const AI={open:false,si:0,mode:'same',ref:null,way:localStorage.getItem('bcAiWay')||'gpt',busy:false};
+const MODES=[['same','같은 장면, 새 사진으로'],['bg','제품은 그대로, 배경만 새로'],['angle','같은 제품, 다른 각도·장소'],['clean','더 밝고 깔끔하게']];
+const MODE_TXT={
+ same:'레퍼런스 사진과 같은 장면·분위기·구도로, 새로 찍은 다른 사진처럼 만들어 줘. 세부(소품 배치, 각도, 배경 디테일)는 조금씩 다르게',
+ bg:'레퍼런스 속 제품의 모양·색·라벨·글자는 그대로 두고, 배경과 연출만 새로 바꿔 줘',
+ angle:'레퍼런스 속 제품(또는 음식)을 다른 각도, 다른 장소에서 새로 찍은 사진으로 만들어 줘. 제품 모양·색은 그대로',
+ clean:'레퍼런스와 같은 장면을 더 밝고 깔끔하게, 선명한 고화질 사진으로 다시 만들어 줘'};
+const KEY_HELP={gemini:'https://aistudio.google.com/apikey',openai:'https://platform.openai.com/api-keys'};
+const kGet=p=>localStorage.getItem('bcKey_'+p)||'';
 function aiPrompt(){const s=S.slides[AI.si],r=role(AI.si);
  const line=plain(s.text||'').replace(/\s*\n+\s*/g,' ').trim();
- const topic=S.topic.trim()||'(상품·주제 이름)';
- const scene=SCENE_TXT[AI.scene]||(r==='hooks'?'눈길을 확 끄는 대표 장면. 위 내용이 한눈에 느껴지게':r==='ctas'?'상품이나 주제가 돋보이는 깔끔한 마무리 장면':'위 내용이 한눈에 느껴지는 장면으로 알아서 구성');
- const pos=s.free?(s.free.cy<.4?'top':s.free.cy>.6?'bot':'mid'):(s.pos||STYLES[S.style].pos);
- const space=pos==='top'?'위쪽 1/3에는 글씨를 넣을 거라 하늘·벽처럼 단순하게 비워 둬':pos==='bot'?'아래쪽 1/3에는 글씨를 넣을 거라 바닥·테이블처럼 단순하게 비워 둬':'가운데에 글씨를 넣을 거라 배경이 너무 복잡하지 않게 해 줘';
- let p=`인스타그램 캐러셀에 쓸 사진 1장을 만들어 줘.\n\n- 주제: ${topic}\n- 이 장 내용: "${line}"\n- 장면: ${scene}\n- 느낌: ${MOOD_TXT[AI.mood]}. 아이폰으로 찍은 것 같은 자연스러운 실사 사진\n- 비율: 세로 4:5 (1080x1350)\n- 글씨 자리: ${space}\n- 사진 안에 글자·숫자·로고·워터마크는 넣지 마\n- 실제 연예인이나 유명인 얼굴은 넣지 마`;
- if(AI.attach)p+='\n- 첨부한 상품 사진 속 제품의 모양·색·라벨은 그대로 두고, 배경과 연출만 바꿔 줘';
+ const topic=S.topic.trim()||'(상품·주제)';
+ const pos=s.free?(s.free.cy<.4?'top':s.free.cy>.6?'bot':'mid'):(s.pos||styleOf(null,AI.si).pos);
+ const space=pos==='top'?'위쪽 1/3은 글씨가 들어갈 자리라 단순하게':pos==='bot'?'아래쪽 1/3은 글씨가 들어갈 자리라 단순하게':'가운데에 글씨가 들어가니 배경이 너무 복잡하지 않게';
+ let p=`첨부한 레퍼런스 사진을 참고해서 인스타그램 캐러셀용 사진 1장을 새로 만들어 줘.\n\n- 방법: ${MODE_TXT[AI.mode]}\n- 주제: ${topic}\n- 이 장 내용: "${line}"\n- 레퍼런스를 그대로 복사하지 말고 새 사진으로\n- 아이폰으로 찍은 것 같은 자연스러운 실사 사진\n- 비율: 세로 4:5\n- ${space}\n- 사진 안에 새 글자·자막·로고·워터마크는 넣지 마\n- 사람이 나오면 실제 연예인 얼굴로 만들지 말고 다른 일반인으로`;
  const ex=$('#aiExtra').value.trim();if(ex)p+=`\n- 추가 요청: ${ex}`;
  return p;}
 function aiThumb(){const s=S.slides[AI.si];if(!s)return;draw(octx,s,AI.si,S.slides.length,{preview:true});$('#aiThumb').getContext('2d').drawImage(off,0,0,216,270);}
+function aiRefRender(){const box=$('#aiRefBox');const im=AI.ref&&IM.get(AI.ref);box.innerHTML=im?`<img src="${im.url}" alt="레퍼런스">`:'<span>사진 없음</span>';box.classList.toggle('on',!!im);
+ const tr=$('#aiRefTray');tr.innerHTML='';S.photos.forEach(id=>{const m=IM.get(id);if(!m)return;const b=document.createElement('button');b.className='mph'+(id===AI.ref?' on':'');b.innerHTML=`<img src="${m.url}" alt="">`;b.onclick=()=>{AI.ref=id;aiSync();};tr.appendChild(b);});
+ const ok=!!im;['#aiGo','#aiGen'].forEach(q=>{$(q).disabled=!ok||AI.busy;});
+ if(!ok){$('#aiGo').textContent='먼저 레퍼런스 사진을 넣어 주세요';$('#aiGen').textContent='먼저 레퍼런스 사진을 넣어 주세요';}
+ else{$('#aiGo').textContent='레퍼런스 복사 + ChatGPT 열기';$('#aiGen').textContent=AI.busy?'만드는 중… (20초~1분)':'바로 만들기';}}
 function aiSync(){AI.si=clamp(AI.si,0,S.slides.length-1);const s=S.slides[AI.si];
  $('#aiSlideT').textContent=`${AI.si+1}번째 장 사진`;$('#aiSlideS').textContent=plain(s.text||'').replace(/\s*\n+\s*/g,' ').trim()||'(글 없음)';
  $('#aiPrev').disabled=AI.si===0;$('#aiNext').disabled=AI.si===S.slides.length-1;
- $$('#aiScenes .chip').forEach(b=>b.classList.toggle('on',b.dataset.k===AI.scene));$$('#aiMoods .chip').forEach(b=>b.classList.toggle('on',b.dataset.k===AI.mood));
- $('#aiAttach').checked=AI.attach;$('#aiPrompt').value=aiPrompt();
- $('#aiGoTip').innerHTML=AI.attach?'새 창에서 <b>＋ 버튼으로 내 상품 사진을 올린 뒤 보내기</b>를 누르세요. 글이 비어 있으면 붙여넣기 하면 돼요.':'새 창에서 <b>보내기</b>만 누르세요. 글이 비어 있으면 붙여넣기 하면 돼요(이미 복사돼 있어요).';
- aiThumb();}
+ $$('#aiModes .chip').forEach(b=>b.classList.toggle('on',b.dataset.k===AI.mode));
+ $$('#aiWay button').forEach(b=>b.classList.toggle('on',b.dataset.w===AI.way));
+ $('#wayGpt').style.display=AI.way==='gpt'?'block':'none';$('#wayKey').style.display=AI.way==='key'?'block':'none';
+ const pv=$('#kProv').value;$('#kHelp').href=KEY_HELP[pv];if(document.activeElement!==$('#kKey'))$('#kKey').value=kGet(pv);
+ $('#aiPrompt').value=aiPrompt();aiRefRender();aiThumb();}
+async function addPhotoOnly(file){try{const b=await normalize(file);const id='p'+uid();await DB.put('img',id,b);await loadImg(id,b);S.photos.push(id);save();buildTray();return id;}catch(e){toast('사진을 못 읽었어요');return null;}}
+async function aiSetRef(files){const f=[...files].find(x=>x.type.startsWith('image/'));if(!f)return;const id=await addPhotoOnly(f);if(id){AI.ref=id;aiSync();toast('레퍼런스 사진을 넣었어요');}}
+function refPng(){const im=IM.get(AI.ref);const c=document.createElement('canvas');const k=Math.min(1,1536/Math.max(im.w,im.h));c.width=Math.round(im.w*k);c.height=Math.round(im.h*k);c.getContext('2d').drawImage(im.el,0,0,c.width,c.height);return new Promise(r=>c.toBlob(r,'image/png'));}
+const b64=blob=>new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(String(fr.result).split(',')[1]);fr.readAsDataURL(blob);});
+function b64Blob(d,mime){const bin=atob(d);const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new Blob([u],{type:mime||'image/png'});}
+function errMsg(st,txt){const t=(txt||'').toLowerCase();
+ if(st===400&&/api key not valid|invalid api key|api_key_invalid/.test(t))return'키가 올바르지 않아요. 다시 복사해서 넣어 주세요.';
+ if(st===401)return'키가 올바르지 않아요. 다시 복사해서 넣어 주세요.';
+ if(/verif/.test(t))return'OpenAI에서 "조직 인증(신분 확인)"을 먼저 해야 이미지 모델을 쓸 수 있어요. platform.openai.com → Settings → Organization에서 인증해 주세요.';
+ if(st===429||/quota|rate limit|exhausted/.test(t))return'사용 한도를 넘었어요. 잠시 뒤 다시 하거나, 결제(요금제)를 확인해 주세요.';
+ if(/billing|payment|credit/.test(t))return'결제 수단 등록(크레딧 충전)이 필요해요.';
+ if(/safety|policy|blocked|moderation/.test(t))return'AI가 이 사진은 만들 수 없다고 했어요(정책). 레퍼런스나 요청을 바꿔 보세요.';
+ return`만들기에 실패했어요 (${st}). ${String(txt||'').slice(0,140)}`;}
+async function pickModel(p,key,force){const ck='bcModel_'+p;if(!force&&localStorage.getItem(ck))return localStorage.getItem(ck);
+ if(p==='gemini'){const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200&key='+encodeURIComponent(key));const t=await r.text();if(!r.ok)throw new Error(errMsg(r.status,t));
+  const ms=(JSON.parse(t).models||[]).filter(m=>/image/i.test(m.name)&&!/imagen/i.test(m.name)&&(m.supportedGenerationMethods||[]).includes('generateContent')).map(m=>m.name);
+  if(!ms.length)throw new Error('이 키로 쓸 수 있는 Gemini 이미지 모델이 없어요.');
+  const sc=n=>(/flash/.test(n)?100:0)+(/preview|exp/.test(n)?-5:0)+parseFloat((n.match(/(\d+(\.\d+)?)/)||[0,0])[1]);ms.sort((a,b)=>sc(b)-sc(a));localStorage.setItem(ck,ms[0]);return ms[0];}
+ const r=await fetch('https://api.openai.com/v1/models',{headers:{Authorization:'Bearer '+key}});const t=await r.text();if(!r.ok)throw new Error(errMsg(r.status,t));
+ const ms=(JSON.parse(t).data||[]).map(m=>m.id).filter(id=>/^gpt-image/.test(id));
+ if(!ms.length)throw new Error('이 키로 쓸 수 있는 OpenAI 이미지 모델이 없어요. (조직 인증이 필요할 수 있어요)');
+ const sc=n=>parseFloat((n.match(/(\d+(\.\d+)?)/)||[0,0])[1])*10+(/flare|mini/.test(n)?3:0);ms.sort((a,b)=>sc(b)-sc(a));localStorage.setItem(ck,ms[0]);return ms[0];}
+async function genGemini(key,prompt,png){const model=await pickModel('gemini',key);
+ const body=cfg=>JSON.stringify({contents:[{role:'user',parts:[{text:prompt},{inline_data:{mime_type:'image/png',data:b64png}}]}],generationConfig:cfg});
+ const b64png=await b64(png);
+ const url=`https://generativelanguage.googleapis.com/v1beta/${model}:generateContent?key=${encodeURIComponent(key)}`;
+ let r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:body({responseModalities:['TEXT','IMAGE'],imageConfig:{aspectRatio:'4:5'}})});
+ let t=await r.text();
+ if(!r.ok&&r.status===400&&/imageconfig|aspect/i.test(t)){r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:body({responseModalities:['TEXT','IMAGE']})});t=await r.text();}
+ if(!r.ok)throw new Error(errMsg(r.status,t));
+ const j=JSON.parse(t);const parts=(j.candidates?.[0]?.content?.parts)||[];const im=parts.find(p=>p.inlineData||p.inline_data);
+ if(!im){const why=j.candidates?.[0]?.finishReason||j.promptFeedback?.blockReason||'';throw new Error(errMsg(0,'사진이 안 나왔어요 '+why+' '+(parts.find(p=>p.text)?.text||'')));}
+ const d=im.inlineData||im.inline_data;return b64Blob(d.data,d.mimeType||d.mime_type);}
+async function genOpenAI(key,prompt,png){const model=await pickModel('openai',key);
+ const send=async extra=>{const fd=new FormData();fd.append('model',model);fd.append('prompt',prompt);fd.append('image',new File([png],'reference.png',{type:'image/png'}));Object.entries(extra).forEach(([k,v])=>fd.append(k,v));
+  const r=await fetch('https://api.openai.com/v1/images/edits',{method:'POST',headers:{Authorization:'Bearer '+key},body:fd});return[r,await r.text()];};
+ let [r,t]=await send({size:'1024x1536',quality:'medium',n:'1'});
+ if(!r.ok&&r.status===400&&/size|quality/i.test(t))[r,t]=await send({});
+ if(!r.ok)throw new Error(errMsg(r.status,t));
+ const j=JSON.parse(t);const d=j.data?.[0];if(d?.b64_json)return b64Blob(d.b64_json,'image/png');if(d?.url){const rr=await fetch(d.url);return await rr.blob();}
+ throw new Error('사진이 안 나왔어요.');}
+async function aiGenerate(){const p=$('#kProv').value;const key=kGet(p)||$('#kKey').value.trim();if(!key){toast('먼저 API 키를 넣고 저장해 주세요');$('#kKey').focus();return;}
+ if(!AI.ref){toast('레퍼런스 사진을 먼저 넣어 주세요');return;}
+ AI.busy=true;aiRefRender();$('#aiResult').innerHTML='<div class="tip">만드는 중이에요… 20초~1분 걸려요. 창을 닫지 마세요.</div>';
+ try{const png=await refPng();const prompt=$('#aiPrompt').value.trim()||aiPrompt();
+  const out=p==='gemini'?await genGemini(key,prompt,png):await genOpenAI(key,prompt,png);
+  const url=URL.createObjectURL(out);
+  $('#aiResult').innerHTML=`<div class="result"><img src="${url}" alt="만든 사진"><div><button class="btn sm dark" id="rUse">이 사진 넣기</button><button class="btn sm" id="rAgain">↻ 다시 만들기</button><a class="btn sm ghost" href="${url}" download="AI사진.png">저장</a></div></div>`;
+  $('#rUse').onclick=()=>aiReceive([new File([out],'ai.png',{type:out.type||'image/png'})]);$('#rAgain').onclick=aiGenerate;
+ }catch(e){$('#aiResult').innerHTML=`<div class="err">${esc(e.message||String(e))}</div>`;}
+ finally{AI.busy=false;aiRefRender();}}
 function bindAi(){
- const mk=(el,list,key)=>list.forEach(([k,n])=>{const b=document.createElement('button');b.className='chip';b.dataset.k=k;b.textContent=n;b.onclick=()=>{AI[key]=k;aiSync();};el.appendChild(b);});
- mk($('#aiScenes'),SCENES,'scene');mk($('#aiMoods'),MOODS,'mood');
- $('#aiOpen').onclick=()=>{AI.open=true;AI.si=S.cur;$('#aiDone').classList.remove('on');aiSync();openModal('#mAi');};
+ MODES.forEach(([k,n])=>{const b=document.createElement('button');b.className='chip';b.dataset.k=k;b.textContent=n;b.onclick=()=>{AI.mode=k;aiSync();};$('#aiModes').appendChild(b);});
+ $('#aiOpen').onclick=()=>{AI.open=true;AI.si=S.cur;const c=S.slides[S.cur].cells[S.cell];if(!AI.ref&&c&&c.img)AI.ref=c.img;$('#aiDone').classList.remove('on');$('#aiResult').innerHTML='';aiSync();openModal('#mAi');};
  $('#aiPrev').onclick=()=>{AI.si--;$('#aiDone').classList.remove('on');aiSync();};$('#aiNext').onclick=()=>{AI.si++;$('#aiDone').classList.remove('on');aiSync();};
- $('#aiAttach').onchange=e=>{AI.attach=e.target.checked;aiSync();};
  $('#aiExtra').addEventListener('input',()=>{$('#aiPrompt').value=aiPrompt();});
- $('#aiGo').onclick=()=>{const p=$('#aiPrompt').value.trim()||aiPrompt();try{navigator.clipboard.writeText(p).catch(()=>{});}catch(e){}
-  window.open('https://chatgpt.com/?hints=picture_v2&q='+encodeURIComponent(p),'_blank','noopener');toast('ChatGPT를 열었어요. 보내기만 누르세요');};
+ const rf=$('#aiRefFile');$('#aiRefUp').onclick=()=>rf.click();rf.onchange=()=>{aiSetRef(rf.files);rf.value='';};
+ $('#aiRefBox').onclick=()=>rf.click();
+ $$('#aiWay button').forEach(b=>b.onclick=()=>{AI.way=b.dataset.w;localStorage.setItem('bcAiWay',AI.way);aiSync();});
+ $('#aiRefSave').onclick=async e=>{e.preventDefault();if(!AI.ref)return toast('레퍼런스 사진이 없어요');const b=await refPng();dl(b,'레퍼런스.png');};
+ $('#aiGo').onclick=async()=>{if(!AI.ref)return;const p=$('#aiPrompt').value.trim()||aiPrompt();let ok=false;
+  try{await navigator.clipboard.write([new ClipboardItem({'image/png':refPng()})]);ok=true;}catch(e){}
+  window.open('https://chatgpt.com/?hints=picture_v2&q='+encodeURIComponent(p),'_blank','noopener');
+  toast(ok?'레퍼런스 사진을 복사했어요. ChatGPT 입력칸에 붙여넣고 보내기!':'ChatGPT를 열었어요. ＋ 버튼으로 레퍼런스 사진을 올려 주세요');};
  const af=$('#aiFile');$('#aiDrop').onclick=()=>af.click();af.onchange=()=>{aiReceive(af.files);af.value='';};
- const dz=$('#aiDrop');['dragenter','dragover'].forEach(ev=>dz.addEventListener(ev,()=>dz.classList.add('over')));['dragleave','drop'].forEach(ev=>dz.addEventListener(ev,()=>dz.classList.remove('over')));
- $('#aiNextSlide').onclick=()=>{if(AI.si<S.slides.length-1){AI.si++;$('#aiDone').classList.remove('on');aiSync();}else closeModal($('#mAi'));};
+ const dz=$('#aiDrop');['dragenter','dragover'].forEach(ev=>dz.addEventListener(ev,()=>dz.classList.add('over')));['dragleave','drop'].forEach(ev=>dz.addEventListener(ev,e=>{dz.classList.remove('over');if(ev==='drop'&&e.dataTransfer?.files?.length){e.stopPropagation();e.preventDefault();aiReceive(e.dataTransfer.files);}}));
+ const rb=$('#aiRefBox');['dragenter','dragover'].forEach(ev=>rb.addEventListener(ev,e=>{e.preventDefault();rb.classList.add('over');}));['dragleave','drop'].forEach(ev=>rb.addEventListener(ev,e=>{rb.classList.remove('over');if(ev==='drop'&&e.dataTransfer?.files?.length){e.stopPropagation();e.preventDefault();aiSetRef(e.dataTransfer.files);}}));
+ $('#kProv').onchange=()=>{localStorage.setItem('bcKeyProv',$('#kProv').value);$('#kKey').value=kGet($('#kProv').value);$('#kState').textContent='키는 이 기기(이 브라우저)에만 저장되고 어디에도 보내지 않아요. 사용 요금은 본인 계정으로 나가요.';aiSync();};
+ $('#kProv').value=localStorage.getItem('bcKeyProv')||'gemini';
+ $('#kSave').onclick=async()=>{const p=$('#kProv').value,k=$('#kKey').value.trim();if(!k)return toast('키를 붙여 넣어 주세요');localStorage.setItem('bcKey_'+p,k);$('#kState').textContent='연결 확인 중…';
+  try{const m=await pickModel(p,k,true);$('#kState').innerHTML=`✓ 연결됐어요 · 사용할 모델: <b>${esc(m.replace('models/',''))}</b>`;}catch(e){$('#kState').innerHTML=`<span style="color:#d0201a">${esc(e.message)}</span>`;}};
+ $('#kDel').onclick=()=>{const p=$('#kProv').value;localStorage.removeItem('bcKey_'+p);localStorage.removeItem('bcModel_'+p);$('#kKey').value='';$('#kState').textContent='키를 지웠어요.';};
+ $('#aiGen').onclick=aiGenerate;
+ $('#aiNextSlide').onclick=()=>{if(AI.si<S.slides.length-1){AI.si++;AI.ref=null;const c=S.slides[AI.si].cells[0];if(c&&c.img)AI.ref=c.img;$('#aiDone').classList.remove('on');$('#aiResult').innerHTML='';aiSync();}else closeModal($('#mAi'));};
 }
-async function aiReceive(files){const si=AI.si;const k=(si===S.cur)?S.cell:0;const fl=[...files].slice(0,1);if(!fl.length)return;$('#aiDoneT').textContent='사진 넣는 중…';$('#aiNextSlide').style.visibility='hidden';$('#aiDone').classList.add('on');if(!S.aiNote){S.aiNote=true;syncTop();}const ids=await addFiles(fl,{si,k});$('#aiNextSlide').style.visibility='';if(!ids||!ids.length){$('#aiDoneT').textContent='사진을 못 읽었어요. 다른 사진으로 해 주세요';return;}S.cur=si;renderAll();aiThumb();
+function aiPaste(files){if(AI.way==='gpt'&&AI.ref)aiReceive(files);else if(!AI.ref)aiSetRef(files);else aiSetRef(files);}
+async function aiReceive(files){const si=AI.si;const k=(si===S.cur)?S.cell:0;const fl=[...files].slice(0,1);if(!fl.length)return;$('#aiDoneT').textContent='사진 넣는 중…';$('#aiNextSlide').style.visibility='hidden';$('#aiDone').classList.add('on');if(!S.aiNote){S.aiNote=true;syncTop();}const ids=await addFiles(fl,{si,k});$('#aiNextSlide').style.visibility='';if(!ids||!ids.length){$('#aiDoneT').textContent='사진을 못 읽었어요. 다른 사진으로 해 주세요';return;}
+ S.cur=si;renderAll();aiThumb();aiRefRender();
  $('#aiDoneT').textContent=`✓ ${si+1}번째 장에 넣었어요`;$('#aiNextSlide').textContent=si<S.slides.length-1?`${si+2}번째 장도 만들기 →`:'다 됐어요 · 닫기';$('#aiDone').classList.add('on');}
 
 /* ---------------- 캡션 ---------------- */
@@ -891,7 +1020,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200);}
 async function init(){
  buildStatic();bind();buildTrends();
- try{const saved=await DB.get('kv','state');if(saved&&saved.slides){S={...defState(),...saved};if(!STYLES[S.style])S.style='bc';for(const id of S.photos){const b=await DB.get('img',id);if(b)await loadImg(id,b);}S.photos=S.photos.filter(id=>IM.has(id));}else autoFill(true);}catch(e){autoFill(true);}
+ try{const saved=await DB.get('kv','state');if(saved&&saved.slides){S={...defState(),...saved};if(!STYLES[S.style]){S.style='bc';}for(const id of S.photos){const b=await DB.get('img',id);if(b)await loadImg(id,b);}S.photos=S.photos.filter(id=>IM.has(id));}else autoFill(true);}catch(e){autoFill(true);}
  S.slides.forEach(ensureCells);syncTop();showPane(S.pane||'c');renderAll();
  document.fonts&&document.fonts.addEventListener('loadingdone',()=>{renderMain();renderThumbs();renderStyles();});
 }
