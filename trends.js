@@ -1,0 +1,31 @@
+/* 요즘 뜨는 캐러셀 목록 (백코치 업데이트용). 숫자는 updated 날짜 기준이에요. */
+window.TRENDS={
+updated:'2026.12.14',
+patterns:[
+ {t:'1. 연예인·방송 캡처를 꽉 채우기',d:'요즘 댓글 많은 캐러셀은 대부분 방송·인물 캡처를 화면에 꽉 채우고, 글은 아래쪽 1/3에 가운데 정렬로 3~4줄 넣어요. → 디자인 "인스타 정보형"'},
+ {t:'2. 굵은 흰 글씨 + 검은 테두리',d:'아주 굵은 고딕 흰 글씨에 검은 테두리. 핵심 줄 1~2개만 노랑·빨강·연두로 바꿔요. → [노랑] {빨강} 두 가지 강조색'},
+ {t:'3. 인물 → 숫자 → \'이것\'',d:'"장나라 부부 / 수년째 같이 먹은 / 노화 늦춰주는 \'이것\'"처럼 인물·자격 → 숫자 → 끝줄은 \'이것\'으로 궁금증. → 주제 "연예인·이슈 정보"'},
+ {t:'4. 한 줄 10~14자, 3~4줄',d:'글이 길면 안 읽혀요. 한 줄 10~14자 안팎, 3~4줄이면 충분해요. 왼쪽 위에 작게 [광고].'},
+ {t:'5. 마지막 장은 댓글 키워드',d:'상위 게시물 전부 "댓글에 \'나도\' 남기면 DM" 방식이에요. 그래서 댓글 수가 실제 관심보다 크게 잡혀요.'},
+ {t:'6. 틱톡은 정리형',d:'틱톡 사진 캐러셀은 단색 배경에 상품 사진 2~4개 격자 + 위에 흰 박스 제목 한 줄. → 사진 배치 "4칸 격자" + 디자인 "흰 박스"'},
+],
+items:[
+ {pf:'ig',rank:1,topic:'장나라 부부가 먹는 \'이것\' (노화)',acc:'homemaster00',date:'12/12',likes:'1,232',comments:'9,318',hook:'장나라 부부 / 20대 비결 / 수년째 같이 먹은 이것 / 노화 75%까지 늦춰',url:'https://www.instagram.com/p/Dg1VvpFGm7D/'},
+ {pf:'ig',rank:2,topic:'홍혜걸·여에스더 아침 식단',acc:'homemaster00',date:'12/11',likes:'746',comments:'5,668',hook:'홍혜걸 박사 / 3년 6개월만 완치 판정 / 아내 여에스더가 매일 아침 준 이것',url:'https://www.instagram.com/p/DgyEhWLGqo0/'},
+ {pf:'ig',rank:3,topic:'화사 최애 식단 2가지',acc:'tem.duck',date:'12/9',likes:'452',comments:'4,234',hook:'최근 들어 너무 예뻐진 화사님, 이 2가지를 매일',url:'https://www.instagram.com/p/DgucAldk02h/'},
+ {pf:'ig',rank:4,topic:'장나라 부부 노화 \'이것\'',acc:'minning._.home',date:'12/13',likes:'356',comments:'4,016',hook:'신체나이 20대 장나라 부부 / 수년째 같이 먹는 / 노화 늦춰주는 \'이것\'',url:'https://www.instagram.com/p/Dg3dljAEwCF/'},
+ {pf:'ig',rank:5,topic:'신경과 전문의, 계란에 뿌리는 \'이것\'',acc:'homemaster00',date:'12/10',likes:'481',comments:'3,845',hook:'매일 먹는 계란에 \'이것\'을 솔솔',url:'https://www.instagram.com/p/DgwizjgGvsv/'},
+ {pf:'ig',rank:6,topic:'한가인 최애 간식',acc:'tem.duck',date:'12/9',likes:'346',comments:'3,581',hook:'쿠팡에서 제일 맛있다는 한가인 최애 간식',url:'https://www.instagram.com/p/Dgut93Uk7CC/'},
+ {pf:'ig',rank:7,topic:'장나라 \'이것\'',acc:'tem.duck',date:'12/12',likes:'386',comments:'3,556',hook:'40대라는 나이가 믿기지 않는 장나라님',url:'https://www.instagram.com/p/Dg2Ru3rE6FY/'},
+ {pf:'ig',rank:8,topic:'이계호 박사 아침 건강 루틴',acc:'homemaster00',date:'12/13',likes:'421',comments:'3,441',hook:'이계호 박사님의 아침 건강관리 루틴',url:'https://www.instagram.com/p/Dg3OHG7GtI6/'},
+ {pf:'ig',rank:9,topic:'스벅 라떼 1+1 이벤트',acc:'tem.duck',date:'12/10',likes:'380',comments:'2,911',hook:'와.. 스벅 역대급 이벤트 떴음!!',flag:'댓글 키워드 이벤트형이라 댓글 수가 부풀려져 있어요',url:'https://www.instagram.com/p/DgxQQcdk-U1/'},
+ {pf:'ig',rank:10,topic:'이성미 건강 간식',acc:'homemaster00',date:'12/9',likes:'223',comments:'2,835',hook:'방송에서 공개한 특별한 간식',url:'https://www.instagram.com/p/Dgs68EsGj6j/'},
+ {pf:'ig',rank:11,topic:'비판텐 + 이거, 눈가주름 (뷰티)',acc:'minning._.home',date:'12/2',likes:'208',comments:'2,653',hook:'압구정 피부과쌤이 알려준 눈가주름·다크서클 조합',url:'https://www.instagram.com/p/DgbCVBOE6SR/'},
+ {pf:'ig',rank:12,topic:'한지민 버킷백 (패션)',acc:'homemaster00',date:'12/14',likes:'128',comments:'2,198',hook:'이게 에르메스가 아니라고? / 비서진 속 한지민',url:'https://www.instagram.com/p/Dg5yz6TGlBj/'},
+ {pf:'tt',rank:1,topic:'고지혈증 부르는 습관 (시니어 건강)',acc:'user9390260291187',date:'12/11',likes:'827',comments:'102',slides:'약 16',hook:'고지혈증 부르는 죽음의 습관',url:'https://www.tiktok.com/@user9390260291187/photo/7717990533276159240'},
+ {pf:'tt',rank:2,topic:'다이소 꿀템 모음',acc:'ushkoisxnysscldjpksdy',date:'12/13',likes:'1,646',comments:'76',slides:'약 11',hook:'다이소 완벽 꿀템',url:'https://www.tiktok.com/@ushkoisxnysscldjpksdy/photo/7718708476943289652'},
+ {pf:'tt',rank:3,topic:'학생 올영 색조템 추천',acc:'tom_atogirl',date:'12/12',likes:'1,021',comments:'43',slides:'약 5',hook:'학생 올영 색조템 추천(봄웜 소프트편)',url:'https://www.tiktok.com/@tom_atogirl/photo/7718239596747722036'},
+ {pf:'tt',rank:4,topic:'식단하기 좋은 음식',acc:'ni_hoon8',date:'12/13',likes:'1,483',comments:'16',slides:'약 7',hook:'식단하기 좋은 음식 추천',url:'https://www.tiktok.com/@ni_hoon8/photo/7718599134428646674'},
+ {pf:'tt',rank:5,topic:'올영 립 제품 추천',acc:'jw__fw',date:'12/11',likes:'692',comments:'3',slides:'약 9',hook:'',url:'https://www.tiktok.com/@jw__fw/photo/7718042878840327445'},
+ {pf:'tt',rank:6,topic:'퍼스널컬러별 올영세일 추천',acc:'wonxrove',date:'11/28',likes:'14,300',comments:'227',slides:'약 6',hook:'퍼컬 별 올영세일 화장품 추천 (저장 6,105)',flag:'기간(12/1~) 밖이지만 저장 수가 많아 참고용',url:'https://www.tiktok.com/@wonxrove/photo/7713089024113544456'},
+]};
