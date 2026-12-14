@@ -275,6 +275,11 @@ header{background:rgba(255,255,255,.9)}
 .posrow{align-items:center;row-gap:6px}
 .psl{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--sub)}
 .psl input{width:110px;accent-color:var(--pri)}
+.lsub{font-weight:600;color:var(--muted);font-size:11.5px;margin-left:4px}
+#points{min-height:118px;line-height:1.55}
+.aiw{margin-top:16px;border:1.5px solid #e4defc;background:linear-gradient(180deg,#faf8ff,#fff);border-radius:14px;padding:12px}
+.aiw-h{font-weight:900;font-size:14px;margin-bottom:8px}.aiw-h span{font-weight:600;font-size:11.5px;color:var(--muted);margin-left:4px}
+.aiw .tip{margin-top:8px}
 </style>
 </head>
 <body>
@@ -302,25 +307,51 @@ header{background:rgba(255,255,255,.9)}
    </div>
 
    <div class="pane on" id="pane-c">
-    <label class="l">어떤 주제예요?</label>
-    <div class="chips" id="cats"></div>
-    <label class="l" for="topic">상품·주제 이름</label>
+    <label class="l" for="topic" style="margin-top:0">상품 이름</label>
     <input class="in" id="topic" placeholder="예: 무선 핸디 청소기" maxlength="30">
-    <div id="personBox" style="display:none">
+    <label class="l" for="points">소구점 <span class="lsub">한 줄에 하나씩 · "소구점 - 설명"으로 쓰면 더 좋아요</span></label>
+    <textarea class="in" id="points" rows="5" placeholder="흡입력이 세요 - 카펫 먼지까지 싹&#10;무게 1kg - 손목이 안 아파요&#10;충전 한 번에 40분&#10;3만원대 가격"></textarea>
+    <details class="more" id="moreIn">
+     <summary>더 넣기 (선택) · 인물, 가격, 레퍼런스</summary>
      <label class="l" for="person">연예인·인물 이름</label>
      <input class="in" id="person" placeholder="예: 장나라" maxlength="20">
-    </div>
-    <div id="priceBox" style="display:none">
      <label class="l">가격 (원래 → 할인)</label>
      <div class="row"><input class="in" id="price1" placeholder="39,900원"><span>→</span><input class="in" id="price2" placeholder="19,900원"></div>
-    </div>
-    <div class="row" style="margin-top:16px;align-items:flex-end;gap:12px">
+     <label class="l" for="refUrl">레퍼런스 링크</label>
+     <input class="in" id="refUrl" placeholder="따라 하고 싶은 캐러셀·릴스 링크" inputmode="url">
+     <label class="l" for="refText">레퍼런스 글 <span class="lsub">링크 속 글을 복사해 붙여 넣으면 더 정확해요</span></label>
+     <textarea class="in" id="refText" rows="3" placeholder="레퍼런스 게시물의 글(장마다 적힌 글이나 캡션)을 붙여 넣어 주세요"></textarea>
+     <div class="tip" style="margin-top:6px">레퍼런스는 아래 <b>AI로 쓰기</b>에서 반영돼요.</div>
+    </details>
+    <div class="row" style="margin-top:14px;align-items:flex-end;gap:12px">
      <div style="flex:1;min-width:0"><label class="l" for="keyword" style="margin-top:0">댓글 키워드</label><input class="in" id="keyword" placeholder="나도" maxlength="10"></div>
      <div><label class="l" style="margin-top:0">장수</label><div class="stepper"><button id="cntMinus" aria-label="한 장 줄이기">−</button><output id="cnt">5</output><button id="cntPlus" aria-label="한 장 늘리기">+</button></div></div>
     </div>
-    <div class="tip">이름만 적으면 모든 장의 글이 <b>자동으로 채워져요.</b></div>
-    <button class="btn" id="reroll" style="width:100%;margin-top:12px">↻ 글 다른 버전으로</button>
-    <button class="btn ghost sm" id="newBtn2" style="width:100%;margin-top:6px">처음부터 새로 만들기</button>
+    <div class="tip">소구점을 적으면 <b>바로 글이 써져요.</b> 소구점 수에 맞춰 장수도 바뀌어요.</div>
+    <button class="btn" id="reroll" style="width:100%;margin-top:10px">↻ 글 다른 버전으로</button>
+
+    <div class="aiw">
+     <div class="aiw-h">🤖 AI로 쓰기 <span>소구점 + 레퍼런스 말투 반영</span></div>
+     <div class="row" style="gap:6px">
+      <button class="btn sm dark" id="wGpt" style="flex:1">ChatGPT로 (키 없음)</button>
+      <button class="btn sm" id="wKeyGo" style="flex:1">내 API 키로 바로</button>
+     </div>
+     <div id="wGptBox" style="display:none">
+      <div class="tip">ChatGPT에 부탁할 글을 복사했고 ChatGPT가 열렸어요. <b>보내기</b>를 누르고, 받은 답을 <b>전부 복사</b>해서 아래에 붙여 넣어 주세요.</div>
+      <textarea class="in" id="wPaste" rows="4" placeholder="1장:&#10;...&#10;2장:&#10;..."></textarea>
+      <button class="btn sm dark" id="wApply" style="width:100%;margin-top:6px">캐러셀에 넣기</button>
+     </div>
+     <div id="wKeyBox" style="display:none">
+      <div class="row" style="gap:6px;margin-top:8px">
+       <select class="in" id="wProv" style="flex:0 0 130px"><option value="gemini">Google Gemini</option><option value="openai">OpenAI (GPT)</option></select>
+       <input class="in" id="wKey" type="password" placeholder="내 API 키 붙여넣기" autocomplete="off">
+      </div>
+      <div class="tip" id="wKeyState">키는 이 기기에만 저장돼요. 사진 만들기와 같은 키를 써요.</div>
+      <button class="btn sm dark" id="wGen" style="width:100%;margin-top:6px">AI로 글 쓰기</button>
+     </div>
+     <div class="err" id="wErr" style="display:none"></div>
+    </div>
+    <button class="btn ghost sm" id="newBtn2" style="width:100%;margin-top:10px">처음부터 새로 만들기</button>
    </div>
 
    <div class="pane" id="pane-p">
@@ -426,9 +457,10 @@ header{background:rgba(255,255,255,.9)}
   <div class="guide">
     <h2 class="t">1분 사용법</h2>
     <p class="d">캔바 없이, 폰이나 컴퓨터 인터넷 창에서 바로 돼요. 키 발급이나 로그인은 없어요.</p>
-    <div class="step"><h3>① 내용: 주제 고르고 이름 쓰기</h3>
-      <p><span class="kbd">1 내용</span>에서 주제 버튼(예: 살림·생활 꿀템)을 누르고 <b>상품·주제 이름</b>을 적어요.</p>
-      <ul><li>적는 순간 모든 장의 글이 <span class="mk">자동으로 채워져요.</span> 마음에 안 들면 <span class="kbd">↻ 글 다른 버전으로</span>.</li></ul></div>
+    <div class="step"><h3>① 내용: 상품 이름 + 소구점 쓰기</h3>
+      <p><span class="kbd">1 내용</span>에서 <b>상품 이름</b>과 <b>소구점</b>을 한 줄에 하나씩 적어요. (예: 무게 1kg - 손목이 안 아파요)</p>
+      <ul><li>적는 순간 1장 후킹, 소구점마다 한 장씩, 마지막 장 댓글 유도까지 <span class="mk">자동으로 써져요.</span> 마음에 안 들면 <span class="kbd">↻ 글 다른 버전으로</span>.</li>
+      <li>레퍼런스 말투로 쓰고 싶으면 <span class="kbd">더 넣기</span>에 링크나 글을 넣고 <span class="kbd">AI로 쓰기</span>를 눌러요. ChatGPT 답을 복사해 붙여 넣으면 장마다 알아서 들어가요.</li></ul></div>
     <div class="step"><h3>② 사진: 내 사진 또는 AI 사진</h3>
       <p><span class="kbd">＋ 내 사진 고르기</span>로 여러 장을 한 번에 고르면 순서대로 들어가요.</p>
       <ul><li>사진이 없으면 <span class="kbd">AI로 사진 만들기</span> → 장면 고르기 → <span class="kbd">ChatGPT 열기</span> → ChatGPT에서 <b>보내기</b>만 누르세요. (글은 자동으로 들어가 있어요)</li>
@@ -587,7 +619,7 @@ const BGS=['#3a3a3e','#1f1f22','#8a8a90','#e9e7e2','#6d5cff','#2a9fd6'];
 
 /* ---------------- 상태 ---------------- */
 const blankSlide=()=>({id:uid(),layout:'1',cells:[{img:null,zoom:1,ox:0,oy:0}],text:'',edited:false,tpl:null,size:1,pos:null,align:null,free:null});
-const defState=()=>({cat:'living',topic:'',person:'',price1:'',price2:'',keyword:'',seed:0,style:'bc',font:'',hl:'#FFFB9A',hl2:'#FF3B30',dim:0,bg:'#3a3a3e',ad:true,aiNote:false,num:false,handle:'',credit:'',tagText:'',photos:[],slides:Array.from({length:5},blankSlide),cur:0,cell:0,cap:'',capEdited:false,pane:'c'});
+const defState=()=>({cat:'living',points:'',refUrl:'',refText:'',cntManual:false,topic:'',person:'',price1:'',price2:'',keyword:'',seed:0,style:'bc',font:'',hl:'#FFFB9A',hl2:'#FF3B30',dim:0,bg:'#3a3a3e',ad:true,aiNote:false,num:false,handle:'',credit:'',tagText:'',photos:[],slides:Array.from({length:5},blankSlide),cur:0,cell:0,cap:'',capEdited:false,pane:'c'});
 let S=defState();
 const IM=new Map(); // id -> {el,w,h,url}
 
@@ -603,13 +635,82 @@ function jong(w){const c=(w||'').trim().slice(-1).charCodeAt(0)-0xAC00;if(c<0||c
 function vars(t){const v={상품:S.topic.trim()||'이 꿀템',인물:S.person.trim()||'그 연예인',정가:S.price1.trim()||'00,000원',할인가:S.price2.trim()||'00,000원',키워드:S.keyword.trim()||'나도'};
  return t.replace(/\{(상품|인물|정가|할인가|키워드)\}(이에요|이|로)?/g,(_,k,j)=>{const w=v[k],b=jong(w);if(!j)return w;if(j==='이에요')return w+(b?'이에요':'예요');if(j==='이')return w+(b?'이':'가');return w+(b===1?'으로':'로');});}
 const role=i=>i===0?'hooks':(i===S.slides.length-1?'ctas':'bodies');
-const listFor=r=>{const c=CATS[S.cat];return r==='ctas'?(c.ctas||CTA_COMMON):c[r];};
+/* 소구점 읽기: "소구점 - 설명" / "소구점: 설명" */
+function parsePoints(){return (S.points||'').split('\n').map(l=>l.replace(/^\s*(?:[-•·✔✅▶︎▶*]|\d+[.)])\s*/,'').trim()).filter(Boolean).map(l=>{const m=l.match(/^(.+?)\s*(?:\s-\s|\s–\s|:|：|→|=>)\s*(.+)$/);return m?{h:m[1].trim(),d:m[2].trim()}:{h:l,d:''};});}
+const FILL=['이게 생각보다 진짜 커요','써보면 바로 느껴져요','이거 하나 보고 샀어요','매일 쓰니까 더 체감돼요','이 부분은 진짜 만족해요','다들 이것 때문에 사더라고요'];
+function hookList(){const P=parsePoints(),h1=P[0]?P[0].h:'',p=S.person.trim(),pr=S.price2.trim();const L=[];
+ if(p){L.push(`{인물}이 매일 쓴다는\n\n{상품}\n[${h1||"'이것'"}]`);L.push(`{인물}도 반한\n\n{상품}\n[${h1||'인기 이유'}]`);}
+ if(h1){L.push(`요즘 난리 난\n\n{상품}\n[${h1}]`);L.push(`아직도 이거 모르세요?\n\n{상품}\n[${h1}]`);L.push(`써본 사람만 아는\n\n{상품}\n[${h1}]`);L.push(`사기 전에 꼭 보세요\n\n{상품}\n[${h1}]`);}
+ else{L.push('요즘 난리 난\n\n[{상품}]\n써봤어요');L.push('아직도 이거 모르세요?\n\n[{상품}]\n하나로 끝');L.push('사기 전에 꼭 보세요\n\n{상품}\n[솔직 후기]');}
+ if(pr)L.splice(p?2:1,0,`[{할인가}]에 이 정도?\n\n{상품}\n${h1||'진짜 실화예요'}`);
+ return L;}
+function bodyList(j,nb){const P=parsePoints();let pt=null,many=null;
+ if(P.length>nb&&j===nb-1)many=P.slice(j);else if(j<P.length)pt=P[j];
+ if(many)return[`[이것도 좋아요]\n\n${many.map(x=>'✔ '+x.h).join('\n')}`,`[그리고 이것까지]\n\n${many.map(x=>'✔ '+x.h).join('\n')}`];
+ if(pt){const k=j+S.seed;if(pt.d)return[`[${pt.h}]\n\n${pt.d}`,`${pt.h}\n[${pt.d}]`,`✔ [${pt.h}]\n\n${pt.d}`];
+  return[`[${pt.h}]\n\n${FILL[k%FILL.length]}`,`[${pt.h}]\n\n${FILL[(k+2)%FILL.length]}`,`${FILL[(k+4)%FILL.length]}\n[${pt.h}]`];}
+ const ex=[['[이런 분께 추천]\n\n{상품} 찾고 있던 분','[이런 분께 추천]\n\n손이 많이 가는 게 싫은 분'],['[솔직 후기]\n\n(아쉬운 점도 하나 적어 주세요)','[써보니까]\n\n(느낀 점을 적어 주세요)'],['[사용 팁]\n\n(꿀팁을 적어 주세요)','[이렇게 쓰세요]\n\n(사용법을 적어 주세요)']];
+ if(!P.length)return[`[소구점 ${j+1}]\n\n왼쪽 소구점 칸에 적으면\n자동으로 채워져요`];
+ return ex[(j-P.length)%ex.length];}
+function listAt(i){const r=role(i);if(r==='hooks')return hookList();if(r==='ctas')return CTA_COMMON;return bodyList(i-1,S.slides.length-2);}
 function autoFill(force){
- S.slides.forEach((s,i)=>{if(s.edited&&!force)return;const r=role(i);const L=listFor(r);
-  let idx=r==='bodies'?(S.seed+i-1):S.seed; if(!s.tpl||s.tpl.r!==r||force) s.tpl={r,i:((idx%L.length)+L.length)%L.length};
+ S.slides.forEach((s,i)=>{if(s.edited&&!force)return;const r=role(i);const L=listAt(i);
+  let idx=S.seed;if(!s.tpl||s.tpl.r!==r||force)s.tpl={r,i:((idx%L.length)+L.length)%L.length};
   s.text=vars(L[s.tpl.i%L.length]);s.edited=false;});
 }
-function nextText(s,i){const r=role(i),L=listFor(r);const cur=(s.tpl&&s.tpl.r===r)?s.tpl.i:-1;s.tpl={r,i:(cur+1)%L.length};s.text=vars(L[s.tpl.i]);s.edited=false;}
+function nextText(s,i){const r=role(i),L=listAt(i);const cur=(s.tpl&&s.tpl.r===r)?s.tpl.i:-1;s.tpl={r,i:(cur+1)%L.length};s.text=vars(L[s.tpl.i]);s.edited=false;}
+function autoCount(){if(S.cntManual)return;const n=parsePoints().length;if(!n)return;const want=clamp(n+2,3,10);if(want!==S.slides.length)setCount(want,true);}
+
+/* ---------------- AI로 글 쓰기 ---------------- */
+function writePrompt(){const P=parsePoints(),n=S.slides.length,kw=S.keyword.trim()||'나도';
+ let t=`인스타그램 쇼핑 캐러셀(옆으로 넘기는 카드) 글을 ${n}장으로 써 줘.\n\n- 상품: ${S.topic.trim()||'(상품 이름)'}\n`;
+ if(P.length)t+='- 소구점:\n'+P.map(x=>`  · ${x.h}${x.d?' - '+x.d:''}`).join('\n')+'\n';
+ if(S.person.trim())t+=`- 인물: ${S.person.trim()}\n`;
+ if(S.price1.trim()||S.price2.trim())t+=`- 가격: ${S.price1.trim()||'?'} → ${S.price2.trim()||'?'}\n`;
+ if(S.refUrl.trim())t+=`- 레퍼런스 링크: ${S.refUrl.trim()}\n  (열어서 후킹 방식·장 구성·말투를 참고해 줘. 내용은 베끼지 말고 우리 상품으로 바꿔서)\n`;
+ if(S.refText.trim())t+=`- 레퍼런스 글 (구성·말투만 참고):\n"""\n${S.refText.trim().slice(0,1500)}\n"""\n`;
+ t+=`\n규칙:\n- 1장: 스크롤을 멈추게 하는 후킹. 짧은 윗줄 1줄, 빈 줄, 그 아래 큰 제목 2줄\n- 2~${n-1}장: 소구점을 한 장에 하나씩. 2~4줄, 한 줄은 16자 안팎으로 짧게\n- ${n}장: 댓글에 '${kw}' 남기면 정보를 DM으로 보내준다는 마무리\n- 장마다 가장 중요한 말 한 곳만 [대괄호]로 감싸기\n- 말투는 친구한테 말하듯 자연스러운 존댓말\n- 확인 안 된 효능·수치·후기는 지어내지 말기\n- 이모지는 마지막 장에만 1개까지\n\n아래 형식 그대로만 답해 줘 (설명 없이):\n1장:\n(글)\n2장:\n(글)\n…\n${n}장:\n(글)`;
+ return t;}
+function parseSlides(raw){const lines=raw.replace(/\r/g,'').split('\n');const out=[];let cur=null;
+ const re=/^\s*(?:#+\s*)?(?:\*\*)?\s*\[?\s*(\d{1,2})\s*(?:장|번|p|P|페이지|슬라이드)\s*\]?\s*(?:\*\*)?\s*[:：.)\-]?\s*(?:\*\*)?\s*(.*)$/;
+ for(const ln of lines){const m=ln.match(re);if(m&&+m[1]>=1&&+m[1]<=10){cur={n:+m[1],t:[]};out.push(cur);if(m[2].trim())cur.t.push(m[2]);}else if(cur)cur.t.push(ln);}
+ return out.map(x=>x.t.join('\n').replace(/\*\*/g,'').replace(/^\s*\n+|\n+\s*$/g,'').replace(/\n{3,}/g,'\n\n').replace(/^\((.*)\)$/s,'$1')).filter(t=>t.trim());}
+function applySlides(arr){if(!arr.length){wErr('형식을 못 찾았어요. "1장:" "2장:" 처럼 장 번호가 있는 답을 붙여 넣어 주세요.');return false;}
+ const n=clamp(arr.length,2,10);S.cntManual=true;setCount(n,true);arr.slice(0,n).forEach((t,i)=>{const s=S.slides[i];s.text=t;s.edited=true;s.tpl=null;});
+ S.cur=0;save();renderAll();toast(`${n}장 글을 넣었어요`);return true;}
+function wErr(m){const e=$('#wErr');if(!m){e.style.display='none';return;}e.textContent=m;e.style.display='block';}
+async function pickTextModel(p,key){const ck='bcTModel_'+p;const c=localStorage.getItem(ck);if(c)return c;
+ if(p==='gemini'){const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200&key='+encodeURIComponent(key));const t=await r.text();if(!r.ok)throw new Error(errMsg(r.status,t));
+  const ms=(JSON.parse(t).models||[]).map(m=>m.name).filter(n=>/gemini-\d+(\.\d+)?-flash$/.test(n));
+  const v=n=>parseFloat(n.match(/gemini-(\d+(\.\d+)?)/)[1]);ms.sort((a,b)=>v(b)-v(a));
+  const m=ms[0]||'models/gemini-2.5-flash';localStorage.setItem(ck,m);return m;}
+ const r=await fetch('https://api.openai.com/v1/models',{headers:{Authorization:'Bearer '+key}});const t=await r.text();if(!r.ok)throw new Error(errMsg(r.status,t));
+ const ids=(JSON.parse(t).data||[]).map(m=>m.id);const m=['gpt-5-mini','gpt-4.1-mini','gpt-4o-mini','gpt-4o'].find(x=>ids.includes(x))||'gpt-4o-mini';localStorage.setItem(ck,m);return m;}
+async function aiWrite(){const p=$('#wProv').value;const typed=$('#wKey').value.trim();if(typed)localStorage.setItem('bcKey_'+p,typed);const key=kGet(p);
+ if(!key){wErr('먼저 API 키를 붙여 넣어 주세요.');$('#wKey').focus();return;}
+ if(!S.topic.trim()&&!parsePoints().length){wErr('상품 이름이나 소구점을 먼저 적어 주세요.');return;}
+ wErr('');const b=$('#wGen');b.disabled=true;b.textContent='쓰는 중… (10~30초)';
+ try{const prompt=writePrompt();let out='';
+  if(p==='gemini'){const model=await pickTextModel('gemini',key);const url=`https://generativelanguage.googleapis.com/v1beta/${model}:generateContent?key=${encodeURIComponent(key)}`;
+   const body=tools=>JSON.stringify({contents:[{role:'user',parts:[{text:prompt}]}],...(tools?{tools:[{url_context:{}}]}:{})});
+   let r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:body(!!S.refUrl.trim())});let t=await r.text();
+   if(!r.ok&&S.refUrl.trim()&&r.status===400){r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:body(false)});t=await r.text();}
+   if(!r.ok)throw new Error(errMsg(r.status,t));const j=JSON.parse(t);out=(j.candidates?.[0]?.content?.parts||[]).map(x=>x.text||'').join('\n');}
+  else{const model=await pickTextModel('openai',key);const r=await fetch('https://api.openai.com/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+key},body:JSON.stringify({model,messages:[{role:'user',content:prompt+(S.refUrl.trim()?'\n\n(링크를 열 수 없으면 레퍼런스 글과 소구점만으로 써 줘)':'')}]})});const t=await r.text();if(!r.ok)throw new Error(errMsg(r.status,t));out=JSON.parse(t).choices?.[0]?.message?.content||'';}
+  applySlides(parseSlides(out));
+ }catch(e){wErr(e.message||String(e));}
+ finally{b.disabled=false;b.textContent='AI로 글 쓰기';}}
+function bindWriter(){
+ $('#points').addEventListener('input',e=>{S.points=e.target.value;autoCount();autoFill(false);save();renderAll();});
+ ['refUrl','refText'].forEach(k=>$('#'+k).addEventListener('input',e=>{S[k]=e.target.value;save();}));
+ $('#wGpt').onclick=async()=>{const t=writePrompt();try{await navigator.clipboard.writeText(t);}catch(e){}
+  window.open('https://chatgpt.com/?q='+encodeURIComponent(t),'_blank','noopener');$('#wGptBox').style.display='block';$('#wKeyBox').style.display='none';wErr('');};
+ $('#wApply').onclick=()=>{if(applySlides(parseSlides($('#wPaste').value))){$('#wPaste').value='';wErr('');}};
+ $('#wKeyGo').onclick=()=>{const box=$('#wKeyBox');const on=box.style.display!=='block';box.style.display=on?'block':'none';$('#wGptBox').style.display='none';
+  $('#wProv').value=localStorage.getItem('bcKeyProv')||'gemini';$('#wKey').value=kGet($('#wProv').value);};
+ $('#wProv').onchange=()=>{localStorage.setItem('bcKeyProv',$('#wProv').value);$('#wKey').value=kGet($('#wProv').value);};
+ $('#wGen').onclick=aiWrite;
+}
 
 /* ---------------- 이미지 ---------------- */
 async function normalize(file){
@@ -759,19 +860,16 @@ function buildTray(){const el=$('#tray');el.innerHTML='';const used={};S.slides.
 const hex6=h=>/^#[0-9a-f]{6}$/i.test(h)?h:'#ffffff';
 function swatches(el,list,key){if(key!=='bg'){const lb=document.createElement('label');lb.className='cpick big';lb.title='직접 고르기';lb.innerHTML=`<input type="color">🎨`;const ci=lb.querySelector('input');ci.oninput=()=>{S[key]=ci.value;syncTop();save();renderMain();renderThumbs();renderStyles();};setTimeout(()=>el.appendChild(lb));}list.forEach(c=>{const b=document.createElement('button');b.className='sw';b.style.background=c;b.dataset.c=c;b.title=c;b.onclick=()=>{S[key]=c;syncTop();save();renderAll();};el.appendChild(b);});}
 function buildStatic(){
- const cats=$('#cats');Object.entries(CATS).forEach(([k,c])=>{const b=document.createElement('button');b.className='chip';b.dataset.k=k;b.textContent=c.name;b.onclick=()=>{S.cat=k;S.seed=0;autoFill(false);syncTop();save();renderAll();};cats.appendChild(b);});
  const sty=$('#styles');Object.entries(STYLES).forEach(([k,s])=>{const b=document.createElement('button');b.className='sty';b.dataset.k=k;b.innerHTML=`<canvas data-id="${k}" width="216" height="270"></canvas><span>${s.name}<small>${s.sub||''}</small></span>`;b.onclick=()=>{const prevBg=STYLES[S.style]?.bgDef;S.style=k;if(s.hlDef){S.hl=s.hlDef[0];S.hl2=s.hlDef[1];}if(s.bgDef)S.bg=s.bgDef;else if(prevBg&&S.bg===prevBg)S.bg='#3a3a3e';S.slides.forEach(x=>{x.pos=null;x.free=null;x.align=null;});syncTop();save();renderAll();};sty.appendChild(b);});
  swatches($('#hls'),HLS,'hl');swatches($('#hls2b'),HLS,'hl2');swatches($('#bgs'),BGS,'bg');
  const fs=$('#font');FONTS.forEach(([v,n])=>{const o=document.createElement('option');o.value=v;o.textContent=n;fs.appendChild(o);});
 }
 function syncTop(){
- $$('#cats .chip').forEach(b=>b.classList.toggle('on',b.dataset.k===S.cat));
  $$('#styles .sty').forEach(b=>b.classList.toggle('on',b.dataset.k===S.style));
  $$('#hls .sw').forEach(b=>b.classList.toggle('on',b.dataset.c===S.hl));$$('#hls2b .sw').forEach(b=>b.classList.toggle('on',b.dataset.c===S.hl2));$$('#bgs .sw').forEach(b=>b.classList.toggle('on',b.dataset.c===S.bg));
  $('#hlI').style.background=S.hl;$('#hl2I').style.background=S.hl2;$('#hlN').textContent=colorName(S.hl);$('#hl2N').textContent=colorName(S.hl2);$('#hlPick').value=hex6(S.hl);$('#hl2Pick').value=hex6(S.hl2);
- $('#personBox').style.display=S.cat==='celeb'?'block':'none';$('#priceBox').style.display=S.cat==='deal'?'block':'none';
  const set=(id,v)=>{const e=$(id);if(document.activeElement!==e)e.value=v;};
- set('#topic',S.topic);set('#person',S.person);set('#price1',S.price1);set('#price2',S.price2);set('#keyword',S.keyword);set('#handle',S.handle);set('#credit',S.credit);
+ set('#topic',S.topic);set('#points',S.points||'');set('#refUrl',S.refUrl||'');set('#refText',S.refText||'');set('#person',S.person);set('#price1',S.price1);set('#price2',S.price2);set('#keyword',S.keyword);set('#handle',S.handle);set('#credit',S.credit);
  $('#font').value=S.font;$('#dim').value=S.dim;$('#dimV').textContent=S.dim+'%';$('#optAd').checked=S.ad;$('#optAi').checked=!!S.aiNote;$('#optNum').checked=S.num;
 }
 const NEXT={c:['p','다음: 사진 넣기 →'],p:['d','다음: 디자인 고르기 →'],d:['save','다 됐어요 · 저장하기 →']};
@@ -807,7 +905,8 @@ function bind(){
  $('#nextStep').onclick=()=>{const n=NEXT[S.pane][0];if(n==='save')openSave();else{showPane(n);save();if(innerWidth<=980)$('.panel').scrollIntoView({behavior:'smooth',block:'start'});}};
  const inp=(id,key,refill)=>$(id).addEventListener('input',e=>{S[key]=e.target.value;if(refill)autoFill(false);save();renderMain();renderThumbs();if(refill){renderStyles();syncEditor();}});
  inp('#topic','topic',1);inp('#person','person',1);inp('#price1','price1',1);inp('#price2','price2',1);inp('#keyword','keyword',1);inp('#handle','handle');inp('#credit','credit');
- $('#cntMinus').onclick=()=>setCount(S.slides.length-1);$('#cntPlus').onclick=()=>setCount(S.slides.length+1);
+ $('#cntMinus').onclick=()=>{S.cntManual=true;setCount(S.slides.length-1);};$('#cntPlus').onclick=()=>{S.cntManual=true;setCount(S.slides.length+1);};
+ bindWriter();
  $('#reroll').onclick=()=>{if(S.slides.some(s=>s.edited)&&!confirm('직접 고친 글도 새 문구로 바뀌어요. 바꿀까요?'))return;S.seed++;autoFill(true);save();renderAll();};
  const fi=$('#file');$('#pickBtn').onclick=()=>fi.click();fi.onchange=()=>{addFiles(fi.files);fi.value='';};
  document.addEventListener('dragover',e=>e.preventDefault());
@@ -962,13 +1061,13 @@ async function aiReceive(files){const si=AI.si;const k=(si===S.cur)?S.cell:0;con
 
 /* ---------------- 캡션 ---------------- */
 const plain=t=>t.replace(/~~/g,'').replace(/[\[\]{}]/g,'');
-function makeCap(){const c=CATS[S.cat];const first=plain(S.slides[0].text).split(/\n\s*\n/)[0].replace(/\n/g,' ').trim();
+function makeCap(){const first=plain(S.slides[0].text).split(/\n\s*\n/)[0].replace(/\n/g,' ').trim();
  const bodies=S.slides.slice(1,-1).map(s=>plain(s.text).split(/\n\s*\n/)[0].replace(/\n/g,' ').trim()).filter(Boolean);
  const kw=S.keyword.trim()||'나도';const topic=S.topic.trim();
  let t='';if(S.ad)t+='[광고]\n';t+=first+'\n\n';bodies.forEach(b=>t+='✔ '+b+'\n');if(bodies.length)t+='\n';
  t+=`👉 ${topic?topic+' ':''}정보가 필요하시면 댓글에 '${kw}' 남겨주세요!\nDM으로 바로 보내드릴게요 :)\n\n`;
  if(S.ad)t+='이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.\n\n';
- const extra=topic?' #'+topic.replace(/\s+/g,''):'';t+=c.tags+extra;return t;}
+ const extra=topic?' #'+topic.replace(/\s+/g,''):'';t+='#꿀템추천 #추천템 #쇼핑정보 #살림꿀템'+extra;return t;}
 function updCap(force){if(!S.capEdited||force){S.cap=makeCap();S.capEdited=false;}const e=$('#cap');if(document.activeElement!==e)e.value=S.cap;}
 
 /* ---------------- 미리보기 끌기 ---------------- */
@@ -1029,7 +1128,6 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 
 /* ---------------- 시작 ---------------- */
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200);}
-window.__bc={get S(){return S},CATS,STYLES,styleOf,layout,vars,listFor:(c,r)=>{const o=S.cat;S.cat=c;const L=listFor(r);S.cat=o;return L}};
 async function init(){
  buildStatic();bind();buildTrends();
  try{const saved=await DB.get('kv','state');if(saved&&saved.slides){S={...defState(),...saved};if(!STYLES[S.style]){S.style='bc';}if(S.bg==='#6d5cff')S.bg='#3a3a3e';for(const id of S.photos){const b=await DB.get('img',id);if(b)await loadImg(id,b);}S.photos=S.photos.filter(id=>IM.has(id));}else autoFill(true);}catch(e){autoFill(true);}
