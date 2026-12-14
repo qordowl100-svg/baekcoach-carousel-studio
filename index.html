@@ -280,6 +280,24 @@ header{background:rgba(255,255,255,.9)}
 .aiw{margin-top:16px;border:1.5px solid #e4defc;background:linear-gradient(180deg,#faf8ff,#fff);border-radius:14px;padding:12px}
 .aiw-h{font-weight:900;font-size:14px;margin-bottom:8px}.aiw-h span{font-weight:600;font-size:11.5px;color:var(--muted);margin-left:4px}
 .aiw .tip{margin-top:8px}
+.pnum{width:54px;padding:5px 6px;border:1px solid var(--line);border-radius:8px;font:700 13px Pretendard,sans-serif;text-align:right;color:var(--ink)}
+.psl i{font-style:normal;font-weight:700;color:var(--sub);margin-left:-3px}
+.posrow .psl{display:flex;width:100%;gap:8px}
+.psl>span{white-space:nowrap;min-width:66px}
+.psl input[type=range]{flex:1;width:auto;min-width:0}
+.psl .pnum{width:58px!important;flex:none}
+.guide .step img{display:block;width:100%;border-radius:12px;border:1px solid var(--line);margin:10px 0 12px;box-shadow:0 4px 14px rgba(40,30,90,.08)}
+.guide .step ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+.guide .step ol li{display:flex;gap:9px;align-items:flex-start}
+.nb{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;border-radius:50%;background:#ff2d55;color:#fff;font-size:12.5px;font-weight:800;flex:none;padding:0 2px}
+.guide .step ol li>.nb{margin-top:2px}
+.guide .where{color:var(--sub);font-size:13.5px!important}
+.guide .ex{background:#f3f1fb;border-radius:6px;padding:1px 6px;font-weight:700;color:#4b3fc7}
+.guide .tipbox{margin-top:12px!important;background:#fff8e1;border-radius:10px;padding:10px 12px;font-size:13.5px!important}
+.gtoc{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}
+.gtoc a{background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:13px;font-weight:700;color:var(--ink);text-decoration:none}
+.gtoc a:hover{border-color:var(--pri);color:var(--pri)}
+.guide .step{scroll-margin-top:76px}
 </style>
 </head>
 <body>
@@ -429,10 +447,10 @@ header{background:rgba(255,255,255,.9)}
    </div>
    <div class="tools posrow">
     <span class="lbl">글씨 위치</span>
-    <label class="psl"><span>↕ 위·아래</span><input type="range" id="posY" min="6" max="94" step="1"></label>
-    <label class="psl"><span>↔ 좌·우</span><input type="range" id="posX" min="10" max="90" step="1"></label>
-    <button class="btn sm ghost" id="posReset">처음 위치</button>
-    <span class="tip" style="margin:0;width:100%">미리보기에서 글씨를 손가락·마우스로 끌어도 옮겨져요</span>
+    <span class="psl"><span>↕ 위·아래</span><input type="range" id="posY" min="6" max="94" step="1"><input type="number" class="pnum" id="posYn" min="6" max="94" step="1" inputmode="numeric"><i>%</i></span>
+    <span class="psl"><span>↔ 좌·우</span><input type="range" id="posX" min="10" max="90" step="1"><input type="number" class="pnum" id="posXn" min="10" max="90" step="1" inputmode="numeric"><i>%</i></span>
+    <span class="row" style="gap:6px;width:100%"><button class="btn sm" id="posAll">2장부터 모두 이 위치로</button><button class="btn sm ghost" id="posReset">처음 위치</button></span>
+    <span class="tip" style="margin:0;width:100%">숫자는 글씨 덩어리 가운데가 위에서(왼쪽에서) 몇 % 지점인지예요. 미리보기에서 끌어도 옮겨져요.</span>
    </div>
    <div class="tools">
     <span class="lbl">사진</span>
@@ -455,29 +473,89 @@ header{background:rgba(255,255,255,.9)}
 
 <section class="view" id="v-guide">
   <div class="guide">
-    <h2 class="t">1분 사용법</h2>
-    <p class="d">캔바 없이, 폰이나 컴퓨터 인터넷 창에서 바로 돼요. 키 발급이나 로그인은 없어요.</p>
-    <div class="step"><h3>① 내용: 상품 이름 + 소구점 쓰기</h3>
-      <p><span class="kbd">1 내용</span>에서 <b>상품 이름</b>과 <b>소구점</b>을 한 줄에 하나씩 적어요. (예: 무게 1kg - 손목이 안 아파요)</p>
-      <ul><li>적는 순간 1장 후킹, 소구점마다 한 장씩, 마지막 장 댓글 유도까지 <span class="mk">자동으로 써져요.</span> 마음에 안 들면 <span class="kbd">↻ 글 다른 버전으로</span>.</li>
-      <li>레퍼런스 말투로 쓰고 싶으면 <span class="kbd">더 넣기</span>에 링크나 글을 넣고 <span class="kbd">AI로 쓰기</span>를 눌러요. ChatGPT 답을 복사해 붙여 넣으면 장마다 알아서 들어가요.</li></ul></div>
-    <div class="step"><h3>② 사진: 내 사진 또는 AI 사진</h3>
-      <p><span class="kbd">＋ 내 사진 고르기</span>로 여러 장을 한 번에 고르면 순서대로 들어가요.</p>
-      <ul><li>사진이 없으면 <span class="kbd">AI로 사진 만들기</span> → 장면 고르기 → <span class="kbd">ChatGPT 열기</span> → ChatGPT에서 <b>보내기</b>만 누르세요. (글은 자동으로 들어가 있어요)</li>
-      <li>사진이 나오면 <b>폰은 길게 눌러 '사진 저장'</b>, <b>컴퓨터는 우클릭 '이미지 복사'</b> → 다시 와서 <span class="kbd">만든 사진 넣기</span> 칸에 넣으면 그 장에 들어가요.</li>
-      <li>특정 장 사진만 바꾸려면 아래 작은 카드에서 그 장을 누르고, 사진함의 사진을 누르세요.</li></ul></div>
-    <div class="step"><h3>③ 디자인 고르기</h3>
-      <p><span class="kbd">3 디자인</span>에서 그림을 누르면 모든 장에 적용돼요. 요즘 유행은 <b>인스타 정보형</b>이에요.</p></div>
-    <div class="step"><h3>④ 한 장씩 고치기</h3>
-      <p>미리보기 아래 <b>글 칸</b>에서 바로 고쳐요. 글자를 드래그한 뒤 <span class="kbd">강조</span> 버튼(🎨로 색 바꾸기), 크기 −/+, 글씨 위치는 슬라이더나 미리보기에서 끌어서.</p></div>
-    <div class="step"><h3>⑤ 저장하고 올리기</h3>
-      <p>오른쪽 위 <span class="kbd">저장하기</span> → 컴퓨터는 ZIP, 폰은 <b>사진첩에 저장</b>. 같은 창에서 <span class="kbd">캡션 복사</span>해서 인스타에 붙여 넣으면 끝이에요.</p>
-      <ul><li>작업은 이 기기에 자동 저장돼요. 창을 닫았다 열어도 그대로예요.</li></ul></div>
+    <h2 class="t">사용법</h2>
+    <p class="d">캔바 없이 인터넷 창에서 바로 만들어요. 로그인이나 키 발급은 필요 없어요. 그림 속 <b class="nb">빨간 번호</b> 순서대로 따라 하세요.</p>
+    <div class="gtoc"><a href="#g1">① 글 쓰기</a><a href="#g2">② AI로 글 쓰기</a><a href="#g3">③ 사진 넣기</a><a href="#g4">④ AI로 사진</a><a href="#g5">⑤ 디자인</a><a href="#g6">⑥ 한 장씩 고치기</a><a href="#g7">⑦ 저장·올리기</a></div>
+
+    <div class="step" id="g1"><h3>① 글 쓰기: 상품 이름 + 소구점</h3>
+      <p class="where">위쪽 <span class="kbd">🎨 만들기</span> → 왼쪽 <span class="kbd">1 ✏️ 내용</span></p>
+      <img src="guide-1.jpg" alt="글 쓰기 화면" loading="lazy">
+      <ol>
+        <li><b class="nb">1</b> <b>상품 이름</b> 칸에 상품 이름을 적어요. 예: 무선 핸디 청소기</li>
+        <li><b class="nb">2</b> <b>소구점</b> 칸에 장점을 <b>한 줄에 하나씩</b> 적어요. <br><span class="ex">흡입력이 세요 - 카펫 먼지까지 싹</span> 처럼 <b>"장점 - 설명"</b>으로 쓰면 설명이 그 장 글이 돼요.</li>
+        <li><b class="nb">3</b> 장수는 소구점 수에 맞춰 <b>알아서</b> 정해져요. (첫 장 + 소구점마다 1장 + 마지막 장) 바꾸고 싶으면 <span class="kbd">−</span> <span class="kbd">+</span></li>
+        <li><b class="nb">4</b> 글이 마음에 안 들면 <span class="kbd">↻ 글 다른 버전으로</span>를 누를 때마다 다른 문구로 바뀌어요.</li>
+      </ol>
+      <p class="tipbox">적는 순간 가운데 미리보기에 바로 글이 들어가요. 첫 장은 후킹, 마지막 장은 "'나도' 남겨주시면 정보 보내드려요"로 자동으로 써져요.</p></div>
+
+    <div class="step" id="g2"><h3>② AI로 글 쓰기 (레퍼런스 말투 따라 하기)</h3>
+      <p class="where">따라 하고 싶은 캐러셀이 있을 때만 하면 돼요. (안 해도 ①로 글은 다 써져요)</p>
+      <img src="guide-2.jpg" alt="AI로 글 쓰기 화면" loading="lazy">
+      <ol>
+        <li><b class="nb">1</b> <span class="kbd">＋ 더 넣기</span>를 눌러 열고, <b>레퍼런스 링크</b>에 따라 하고 싶은 게시물 주소를 붙여 넣어요. 그 게시물 글을 복사해서 <b>레퍼런스 글</b> 칸에 넣으면 더 정확해요.</li>
+        <li><b class="nb">2</b> <span class="kbd">ChatGPT로 (키 없음)</span>을 눌러요. ChatGPT가 새 창으로 열리고, 부탁할 글이 <b>이미 들어가 있어요.</b> ChatGPT에서 <b>보내기(↑)</b>만 누르세요.</li>
+        <li><b class="nb">3</b> ChatGPT 답이 나오면 <b>답 전체를 복사</b>해서 (답 아래 📋 복사 버튼) 이 칸에 붙여 넣어요.</li>
+        <li><b class="nb">4</b> <span class="kbd">캐러셀에 넣기</span>를 누르면 1장, 2장… 에 알아서 나눠 들어가요.</li>
+      </ol>
+      <p class="tipbox">API 키가 있는 사람은 <span class="kbd">내 API 키로 바로</span>에 키를 넣으면 ChatGPT에 갈 필요 없이 바로 써져요.</p></div>
+
+    <div class="step" id="g3"><h3>③ 사진 넣기</h3>
+      <p class="where">왼쪽 <span class="kbd">2 📸 사진</span></p>
+      <img src="guide-3.jpg" alt="사진 넣기 화면" loading="lazy">
+      <ol>
+        <li><b class="nb">1</b> <span class="kbd">🖼️ 내 사진 고르기</span>를 누르고 사진을 <b>여러 장 한 번에</b> 골라요. 고른 순서대로 1장, 2장…에 들어가요.</li>
+        <li><b class="nb">2</b> 넣은 사진은 여기 모여요. 사진을 누르면 <b>지금 보고 있는 장</b>에 들어가요.</li>
+        <li><b class="nb">3</b> 아래 작은 카드에서 <b>바꾸고 싶은 장을 먼저 누르고</b> → <b class="nb">2</b>의 사진을 누르면 그 장 사진만 바뀌어요.</li>
+        <li><b class="nb">4</b> <b>확대</b> 막대로 사진을 키우고, 미리보기에서 사진을 끌어서 보이는 부분을 옮겨요. <span class="kbd">사진 빼기</span>로 지울 수 있어요.</li>
+      </ol></div>
+
+    <div class="step" id="g4"><h3>④ AI로 사진 만들기 (사진이 없을 때)</h3>
+      <p class="where">왼쪽 <span class="kbd">2 📸 사진</span> → <span class="kbd">✨ AI로 사진 만들기</span></p>
+      <img src="guide-4.jpg" alt="AI 사진 만들기 창" loading="lazy">
+      <ol>
+        <li><b class="nb">1</b> <span class="kbd">📎 레퍼런스 올리기</span>로 참고할 사진을 넣어요. (상품 사진, 따라 하고 싶은 사진) <b>레퍼런스가 없으면 만들 수 없어요.</b></li>
+        <li><b class="nb">2</b> 어떻게 만들지 골라요. 상품 모양을 지키려면 <b>제품은 그대로, 배경만 새로</b>가 제일 안전해요.</li>
+        <li><b class="nb">3</b> <span class="kbd">레퍼런스 복사 + ChatGPT 열기</span>를 눌러요 → ChatGPT 입력칸을 누르고 <b>붙여넣기</b>(컴퓨터 Ctrl+V / 맥 ⌘V)하면 사진이 붙어요 → <b>보내기</b>. 폰은 ChatGPT의 <b>＋</b>로 사진을 올려 주세요.</li>
+        <li><b class="nb">4</b> 사진이 나오면 저장하고(컴퓨터: 우클릭 → 이미지 복사 / 폰: 길게 눌러 저장) 다시 와서 <b>만든 사진 넣기</b>를 눌러 넣어요. 그 장에 바로 들어가요.</li>
+      </ol>
+      <p class="tipbox">AI 사진은 상품이 실제와 다르게 나올 수 있어요. 꼭 실제 상품과 비교해 보고 써 주세요.</p></div>
+
+    <div class="step" id="g5"><h3>⑤ 디자인 고르기</h3>
+      <p class="where">왼쪽 <span class="kbd">3 🎨 디자인</span></p>
+      <img src="guide-5.jpg" alt="디자인 고르기 화면" loading="lazy">
+      <ol>
+        <li><b class="nb">1</b> 마음에 드는 디자인 그림을 누르면 <b>모든 장</b>에 한 번에 바뀌어요. 그림 밑에 어떤 계정들이 쓰는 스타일인지 적혀 있어요.</li>
+        <li><b class="nb">2</b> <b>강조색 1</b>: 글에서 <span class="ex">[ ]</span>로 감싼 글자 색이에요. 동그라미를 누르거나 🎨를 눌러 원하는 색을 골라요.</li>
+        <li><b class="nb">3</b> <b>강조색 2</b>: <span class="ex">{ }</span>로 감싼 글자 색이에요.</li>
+      </ol></div>
+
+    <div class="step" id="g6"><h3>⑥ 한 장씩 고치기</h3>
+      <p class="where">아래 작은 카드에서 고칠 장을 누르고, 오른쪽 칸에서 고쳐요</p>
+      <img src="guide-6.jpg" alt="한 장씩 고치기 화면" loading="lazy">
+      <ol>
+        <li><b class="nb">1</b> 이 장의 글이에요. 바로 지우고 고쳐 쓰면 돼요. <b>엔터 친 곳에서만 줄이 바뀌어요.</b> (글이 길면 글씨가 알아서 조금 작아져요)</li>
+        <li><b class="nb">2</b> 강조하고 싶은 글자를 마우스로 <b>드래그해서 고른 뒤</b> <span class="kbd">노랑 강조</span>를 눌러요. 옆 🎨로 색을 바꿔요.</li>
+        <li><b class="nb">3</b> <b>크기</b> <span class="kbd">−</span> <span class="kbd">+</span>로 글씨 크기를 바꿔요.</li>
+        <li><b class="nb">4</b> <b>글씨 위치</b>: 막대를 밀거나 <b>숫자(%)</b>를 적어요. 위·아래 80이면 위에서 80% 지점(아래쪽)이에요. 미리보기에서 글씨를 끌어도 돼요.</li>
+        <li><b class="nb">5</b> 위치를 정했으면 <span class="kbd">2장부터 모두 이 위치로</span>를 눌러요. 2장~마지막 장 글씨 위치가 <b>똑같이</b> 맞춰져요. (첫 장은 그대로)</li>
+      </ol></div>
+
+    <div class="step" id="g7"><h3>⑦ 저장하고 인스타에 올리기</h3>
+      <p class="where">오른쪽 위 <span class="kbd">⬇ 저장하기</span></p>
+      <img src="guide-7.jpg" alt="저장하기 창" loading="lazy">
+      <ol>
+        <li><b class="nb">1</b> 컴퓨터는 <span class="kbd">전체 저장 (ZIP)</span> → 다운로드 폴더에 사진 전부가 묶여서 저장돼요. 폰은 이 자리에 <span class="kbd">사진첩에 저장</span> 버튼이 나와요.</li>
+        <li><b class="nb">2</b> 한 장씩 따로 받고 싶으면 <span class="kbd">한 장씩 PNG로 저장</span>.</li>
+        <li><b class="nb">3</b> 캡션과 해시태그가 자동으로 써져 있어요. 여기서 바로 고쳐도 돼요.</li>
+        <li><b class="nb">4</b> <span class="kbd">캡션 복사</span> → 인스타 게시물 올릴 때 문구 칸에 붙여 넣으면 끝!</li>
+      </ol>
+      <p class="tipbox">만들던 건 이 기기에 자동 저장돼요. 창을 닫았다 열어도 그대로예요. 새로 시작하려면 오른쪽 위 <b>새로 만들기</b>.</p></div>
+
     <div class="step"><h3>꼭 지켜 주세요</h3>
-      <ul><li>남의 사진·방송 캡처를 쓰면 <b>사진 출처</b>를 적어 주세요. (3 디자인 → 더 꾸미기)</li>
-      <li>AI 사진은 실제 상품과 다르게 나올 수 있어요. 상품 자체는 실제 사진을 쓰고, AI는 분위기·상황 컷에 쓰는 걸 추천해요.</li>
+      <ul><li>남의 사진·방송 캡처를 쓰면 <b>사진 출처</b>를 적어 주세요. (<span class="kbd">3 🎨 디자인</span> → 더 꾸미기)</li>
       <li>효과·효능은 부풀리지 말고 확인된 내용만 써요.</li>
-      <li>제휴 링크 게시물은 첫 장 '광고' 표시와 캡션의 수수료 문구를 지우지 마세요.</li></ul></div>
+      <li>제휴 링크 게시물은 모든 장 오른쪽 위 <b>[광고]</b> 표시와 캡션의 수수료 문구를 지우지 마세요.</li>
+      <li>쿠팡 파트너스 링크는 카드·캡션에 넣지 말고, 댓글 단 사람에게 <b>DM</b>으로 보내요.</li></ul></div>
   </div>
 </section>
 </main>
@@ -840,7 +918,7 @@ const pv=$('#pv'),pctx=pv.getContext('2d');
 const off=document.createElement('canvas');off.width=W;off.height=H;const octx=off.getContext('2d');
 let rq=0,thumbT,styleT;
 function renderMain(){const t=++rq;fontsFor().then(()=>{if(t!==rq)return;draw(pctx,S.slides[S.cur],S.cur,S.slides.length,{preview:true});syncPos();});}
-function syncPos(){const s=S.slides[S.cur];if(!s)return;const c0=curCenter(s),y=$('#posY'),x=$('#posX');if(!y)return;if(document.activeElement!==y)y.value=Math.round(c0.cy*100);if(document.activeElement!==x)x.value=Math.round(c0.cx*100);}
+function syncPos(){const s=S.slides[S.cur];if(!s)return;const c0=curCenter(s),y=$('#posY'),x=$('#posX');if(!y)return;if(document.activeElement!==y)y.value=Math.round(c0.cy*100);if(document.activeElement!==x)x.value=Math.round(c0.cx*100);const yn=$('#posYn'),xn=$('#posXn');if(document.activeElement!==yn)yn.value=Math.round(c0.cy*100);if(document.activeElement!==xn)xn.value=Math.round(c0.cx*100);}
 function renderThumbs(){clearTimeout(thumbT);thumbT=setTimeout(async()=>{await fontsFor();$$('#strip canvas').forEach((c,i)=>{const s=S.slides[i];if(!s)return;draw(octx,s,i,S.slides.length,{preview:true});c.getContext('2d').drawImage(off,0,0,c.width,c.height);});draw(pctx,S.slides[S.cur],S.cur,S.slides.length,{preview:true});if(AI.open)aiThumb();},120);}
 function renderStyles(){clearTimeout(styleT);styleT=setTimeout(async()=>{await fontsFor(Object.keys(STYLES));const s0=S.slides[0];$$('#styles canvas').forEach(c=>{const tmp={...s0,pos:null,free:null,align:null};draw(octx,tmp,0,S.slides.length,{style:c.dataset.id,preview:true});c.getContext('2d').drawImage(off,0,0,c.width,c.height);});renderMain();},250);}
 function renderAll(){buildStrip();syncEditor();renderMain();renderThumbs();renderStyles();buildTray();}
@@ -921,8 +999,10 @@ function bind(){
  $('#nextTxt').onclick=()=>{nextText(S.slides[S.cur],S.cur);$('#txt').value=S.slides[S.cur].text;save();renderAll();};
  const sz=d=>{const s=S.slides[S.cur];s.size=clamp(Math.round(((s.size||1)+d)*100)/100,.6,1.6);save();syncEditor();renderMain();renderThumbs();};
  $('#szM').onclick=()=>sz(-.1);$('#szP').onclick=()=>sz(.1);
- const posSet=()=>{const s=S.slides[S.cur];s.free={cx:clamp($('#posX').value/100,.1,.9),cy:clamp($('#posY').value/100,.06,.94)};renderMain();renderThumbs();save();};
- $('#posY').oninput=posSet;$('#posX').oninput=posSet;
+ const posSet=(src)=>{const s=S.slides[S.cur];if(src==='n'){$('#posY').value=$('#posYn').value;$('#posX').value=$('#posXn').value;}s.free={cx:clamp($('#posX').value/100,.1,.9),cy:clamp($('#posY').value/100,.06,.94)};if(src!=='n'){$('#posYn').value=Math.round(s.free.cy*100);$('#posXn').value=Math.round(s.free.cx*100);}renderMain();renderThumbs();save();};
+ $('#posY').oninput=()=>posSet();$('#posX').oninput=()=>posSet();
+ ['#posYn','#posXn'].forEach(id=>{$(id).addEventListener('input',()=>{if($(id).value!=='')posSet('n');});$(id).addEventListener('change',()=>{const e=$(id);e.value=clamp(+e.value||50,+e.min,+e.max);posSet('n');});});
+ $('#posAll').onclick=()=>{const c=curCenter(S.slides[S.cur]);S.slides.forEach((s,i)=>{if(i>0)s.free={cx:c.cx,cy:c.cy};});save();renderAll();toast(`2장부터 모두 위·아래 ${Math.round(c.cy*100)}%, 좌·우 ${Math.round(c.cx*100)}%로 맞췄어요`);};
  $('#posReset').onclick=()=>{const s=S.slides[S.cur];s.free=null;s.pos=null;save();renderAll();};
  $$('#laySeg button').forEach(b=>b.onclick=()=>{const s=S.slides[S.cur];s.layout=b.dataset.l;ensureCells(s);S.cell=0;save();renderAll();});
  $('#zoom').oninput=e=>{const c=S.slides[S.cur].cells[S.cell];if(c){c.zoom=e.target.value/100;renderMain();renderThumbs();save();}};
